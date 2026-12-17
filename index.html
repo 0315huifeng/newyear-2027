@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>陳慧峯的跨年夜</title>
-<meta name="claude:search" content="一個以跨年夜為主題的個人介紹網站：開場有 3、2、1 大字倒數，首頁是金色點陣的全球跨年時區地圖，城市依真實時間陸續亮起，可切換城市倒數、預覽整晚跨年，夜空可點擊施放煙火、用游標揮出仙女棒火花。包含關於我、技能與興趣、新年明信片工作室、聯絡等區塊，有搖籤筒抽新年籤、放上唱盤旋轉的黑膠唱片、可挑背景郵票寫祝福並下載的新年明信片，以及寫賀卡後折成信封飛上夜空、把新年願望變成星星的許願星。風格是香檳金與暖紅的午夜跨年派對，側邊導覽列可顯示訪客人數。">
+<meta name="claude:search" content="一個以跨年夜為主題的個人介紹網站：開場有 3、2、1 大字倒數，首頁是金色點陣的全球跨年時區地圖，城市依真實時間陸續亮起，可切換城市倒數、預覽整晚跨年，夜空可點擊施放煙火、用游標揮出仙女棒火花。包含關於我、技能與興趣、新年明信片工作室、聯絡等區塊，有搖籤筒抽新年籤、放上唱盤旋轉的黑膠唱片、可貼貼紙、翻面寫信、下載圖片或短影片，還能產生拆信封分享連結的新年明信片，以及寫賀卡後折成信封飛上夜空、把新年願望變成星星的許願星。風格是香檳金與暖紅的午夜跨年派對，側邊導覽列可顯示訪客人數。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Noto+Sans+TC:wght@400;700;900&family=Noto+Serif+TC:wght@700;900&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Noto+Sans+TC:wght@400;700;900&family=Noto+Serif+TC:wght@700;900&family=Playfair+Display:ital,wght@1,700&family=Huninn&family=LXGW+WenKai+TC:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0a0b1e;--bg2:#11112a;--card:#1b1b3a;--ink:#fff8e7;--mute:#bdb6a4;--gold:#e9c46a;--red:#e63946;--cham:#f6e8c8;--line:#35324f;--serif:"Noto Serif TC","Songti TC","PMingLiU",serif}
 h1,h2,.quote,.prof b,.brand,.card2 h3,.over h3{font-family:var(--serif)}
@@ -270,25 +270,79 @@ button.mini{min-height:36px;padding:4px 12px;font-size:14px;margin-left:6px}
 
 /* postcard studio */
 #postcard{background:#0b0a1f}
-.pc{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;background:var(--card);border-radius:24px;padding:clamp(14px,2.4vw,24px);margin-bottom:28px;align-items:start}
+.pc{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:24px;background:var(--card);border-radius:24px;padding:clamp(14px,2.4vw,24px);margin-bottom:28px;align-items:start}
 .pcview{position:sticky;top:84px}
-#pcv{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
-.pcform{display:grid;gap:16px}
+.pcflip{perspective:1800px}
+.pcflip-in{position:relative;aspect-ratio:3/2;transition:transform .7s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d}
+.pcflip.turned .pcflip-in{transform:rotateY(180deg)}
+.pcface{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.pcface.back{transform:rotateY(180deg)}
+.pcface canvas{display:block;width:100%;height:100%;border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+#pcv{cursor:grab}
+#pcv.edit{touch-action:none}
+#pcv:focus-visible{outline:3px solid var(--cham);outline-offset:3px}
+.pcbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+.pcbar .note{flex:1 1 220px;margin:0}
+.stktools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:14px;color:var(--cham)}
+.stktools[hidden]{display:none}
+.stktools button,.chips button{min-height:36px;padding:4px 12px;font-size:13px;background:none;border:1px solid var(--line);color:var(--ink);font-weight:400}
+.pctabs{display:flex;gap:4px;background:var(--bg);border-radius:999px;padding:4px;margin-bottom:16px}
+.pctabs button{flex:1;min-height:40px;padding:6px 8px;background:none;color:var(--mute);font-size:15px}
+.pctabs button[aria-selected=true]{background:var(--gold);color:#1d1606}
+.pp{display:grid;gap:16px}
+.pp[hidden]{display:none}
 .pcform fieldset{border:0;margin:0;padding:0;min-width:0}
-.pcform legend,.pcform>label>span{display:block;font-weight:700;font-size:15px;color:var(--cham);margin-bottom:8px;padding:0}
+.pcform legend,.pp>label>span{display:block;font-weight:700;font-size:15px;color:var(--cham);margin-bottom:8px;padding:0}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
 .opts label{position:relative}
+.opts label[hidden]{display:none}
 .opts input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-.opts span{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:999px;border:2px solid var(--line);background:var(--bg);font-size:14px;cursor:pointer}
+.opts span{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border-radius:999px;border:2px solid var(--line);background:var(--bg);font-size:14px;cursor:pointer}
 .opts input:checked+span{border-color:var(--gold);color:var(--gold)}
 .opts input:focus-visible+span{outline:3px solid var(--cham);outline-offset:2px}
+.opts i{width:14px;height:14px;border-radius:50%;border:1px solid rgba(255,255,255,.45)}
+.upl{position:relative;display:inline-flex;align-items:center;gap:8px;margin-top:10px;min-height:40px;padding:6px 14px;border-radius:999px;border:2px dashed var(--line);font-size:14px;cursor:pointer;color:var(--cham)}
+.upl:hover{border-color:var(--gold)}
+.upl:focus-within{outline:3px solid var(--cham);outline-offset:2px}
+.upl input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .pcform textarea,.pcform input[type=text]{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:10px 14px}
 .pcform textarea{resize:vertical;min-height:84px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.chips button{min-height:34px;padding:4px 12px;font-size:13px;background:none;border:1px solid var(--line);color:var(--ink);font-weight:400}
-.pcbtns{display:flex;flex-wrap:wrap;gap:10px}
+.stkpal{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
+.stkpal button{display:grid;justify-items:center;gap:2px;min-height:0;padding:8px 4px;border-radius:14px;background:var(--bg);border:2px solid var(--line);color:var(--ink);font-size:12px;font-weight:400}
+.stkpal button:hover{border-color:var(--gold)}
+.stkpal canvas{width:52px;height:52px}
+.pcbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .pcbtns svg{width:18px;height:18px;vertical-align:-3px;margin-right:6px}
+.pclink{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.pclink[hidden]{display:none}
+.pclink input{flex:1 1 220px;min-width:0;font:inherit;font-size:13px;color:var(--mute);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:8px 12px}
+.pclink button{min-height:40px;padding:6px 16px}
+.pcnote{margin-top:12px}
 @media(max-width:860px){.pc{grid-template-columns:minmax(0,1fr)}.pcview{position:static}}
+/* postcard viewer (opened from a shared link) */
+.pco{position:fixed;inset:0;z-index:59;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#2a2148,#05050f 75%);padding:16px;overflow:auto}
+.pco[hidden]{display:none}
+.pco-in{width:min(640px,100%);display:grid;justify-items:center;gap:18px}
+.pco-t{margin:0;font-family:var(--serif);font-size:clamp(20px,3vw,28px);color:var(--cham);text-align:center}
+.env{position:relative;width:min(600px,92vw);aspect-ratio:3/2;perspective:1200px;margin-top:clamp(40px,12vh,120px)}
+.env-back,.env-front,.env-flap{position:absolute;inset:0;transition:opacity .5s}
+.env-back{z-index:1;background:linear-gradient(#8e1f2a,#b52c38);border-radius:10px}
+.env-card{position:absolute;left:4%;top:5%;width:92%;z-index:2;transition:transform 1s cubic-bezier(.3,.7,.3,1)}
+.env-front{z-index:3;background:linear-gradient(160deg,#d63a47,#a3242f);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);border-radius:10px;display:grid;place-items:end center;padding-bottom:8%}
+.env-front span{font-family:var(--serif);font-size:clamp(18px,3vw,26px);color:#fff1c4;letter-spacing:.12em}
+.env-flap{z-index:4;background:linear-gradient(#c8323f,#e0505c);clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:top;transition:transform .6s ease-in,opacity .5s}
+.seal{position:absolute;z-index:5;left:50%;top:58%;width:68px;height:68px;min-height:0;margin:-34px 0 0 -34px;padding:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f0d27a,#b8862e);color:#6b1a20;font:900 28px/1 var(--serif);box-shadow:0 4px 14px rgba(0,0,0,.45);transition:transform .3s,opacity .3s;animation:sealpulse 1.6s ease-in-out infinite}
+@keyframes sealpulse{50%{transform:scale(1.08)}}
+.env.open .seal{transform:scale(.2);opacity:0;pointer-events:none;animation:none}
+.env.open .env-flap{transform:rotateX(180deg)}
+.env.slide .env-flap{z-index:1}
+.env.slide .env-card{transform:translateY(-48%)}
+.env.done .env-back,.env.done .env-front,.env.done .env-flap{opacity:0}
+.env.done .env-card{transform:translateY(-6%) scale(1.04);z-index:6}
+.pco-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.pco-btns[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){.pcflip-in,.env-card,.env-flap,.env-back,.env-front,.seal{transition:none;animation:none}}
 
 /* contact */
 #contact{position:relative;overflow:hidden;background:linear-gradient(#07071a,#2a0d1c)}
@@ -349,6 +403,8 @@ footer p{font-family:var(--serif);font-size:clamp(26px,4vw,40px);font-weight:900
   <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path stroke-linecap="round" d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></g></symbol>
   <symbol id="i-music" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></g></symbol>
   <symbol id="i-post" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M12 8v8M5 10h4M5 13h4"/><rect x="15" y="8" width="4" height="4"/></g></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></g></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></g></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m-5-5l5 5 5-5M5 20h14"/></symbol>
   <symbol id="i-share" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></g></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></g></symbol>
@@ -555,22 +611,81 @@ footer p{font-family:var(--serif);font-size:clamp(26px,4vw,40px);font-weight:900
   <svg class="lights" aria-hidden="true"></svg>
   <div class="wrap">
     <h2>新年明信片工作室</h2>
-    <p class="lead">挑一個背景、一枚郵票，寫下想說的話，做一張新年明信片下載下來，傳給你想祝福的人。</p>
+    <p class="lead">挑背景、貼貼紙、寫下想說的話，做一張正反兩面的新年明信片。可以下載成圖片或會動的短影片，也能產生一個連結，讓朋友收到時親手拆開信封。</p>
     <div class="pc">
-      <div class="pcview"><canvas id="pcv" width="1500" height="1000" role="img" aria-label="新年明信片預覽"></canvas></div>
-      <form class="pcform" id="pcf">
-        <fieldset><legend>背景</legend><div class="opts"><label><input type="radio" name="bg" value="fw" checked><span>煙火夜空</span></label><label><input type="radio" name="bg" value="city"><span>城市夜景</span></label><label><input type="radio" name="bg" value="fuji"><span>富士山日出</span></label><label><input type="radio" name="bg" value="gold"><span>香檳金</span></label></div></fieldset>
-        <fieldset><legend>郵票</legend><div class="opts"><label><input type="radio" name="st" value="fire"><span>煙火</span></label><label><input type="radio" name="st" value="mt" checked><span>富士山</span></label><label><input type="radio" name="st" value="mochi"><span>鏡餅</span></label><label><input type="radio" name="st" value="ume"><span>梅花</span></label></div></fieldset>
-        <fieldset><legend>邊框</legend><div class="opts"><label><input type="radio" name="fr" value="gold" checked><span>金色細框</span></label><label><input type="radio" name="fr" value="wa"><span>和風紅白</span></label><label><input type="radio" name="fr" value="none"><span>無邊框</span></label></div></fieldset>
-        <label><span>祝福的話</span><textarea id="pcMsg" maxlength="40" rows="3">新年快樂！願 2027 一切順心，天天都有好事發生。</textarea></label>
-        <div class="chips" id="pcChips"><button type="button">新年快樂，萬事如意！</button><button type="button">あけましておめでとう！今年もよろしく。</button><button type="button">一起把新的一年過得閃閃發光吧！</button></div>
-        <label><span>署名</span><input type="text" id="pcFrom" maxlength="12" placeholder="你的名字" autocomplete="off"></label>
-        <div class="pcbtns"><button type="button" id="pcDl"><svg><use href="#i-down"/></svg>下載明信片</button><button type="button" class="ghost" id="pcShare" hidden><svg><use href="#i-share"/></svg>分享</button></div>
-        <p class="note" id="pcNote">明信片只在你的瀏覽器裡產生，不會上傳到任何地方。</p>
-      </form>
+      <div class="pcview">
+        <div class="pcflip" id="pcFlip"><div class="pcflip-in">
+          <div class="pcface"><canvas id="pcv" width="1500" height="1000" tabindex="0" role="img" aria-label="明信片正面預覽"></canvas></div>
+          <div class="pcface back"><canvas id="pcb" width="1500" height="1000" role="img" aria-label="明信片背面預覽"></canvas></div>
+        </div></div>
+        <div class="pcbar">
+          <button type="button" class="ghost" id="pcTurn">翻到背面</button>
+          <p class="note">直接在明信片上拖曳貼紙和文字框；用鍵盤時，方向鍵移動，+ / − 縮放，R 旋轉，Delete 刪除。</p>
+        </div>
+        <div class="stktools" id="stkTools" hidden><span>選取的貼紙：</span><button type="button" data-a="small">縮小</button><button type="button" data-a="big">放大</button><button type="button" data-a="rot">旋轉</button><button type="button" data-a="front">移到最上層</button><button type="button" data-a="del">刪除</button></div>
+      </div>
+      <div class="pcside">
+        <div class="pctabs" role="tablist" aria-label="明信片設定">
+          <button type="button" role="tab" id="pt-bg" data-tab="bg" aria-controls="pp-bg" aria-selected="true">背景</button>
+          <button type="button" role="tab" id="pt-stk" data-tab="stk" aria-controls="pp-stk" aria-selected="false" tabindex="-1">貼紙</button>
+          <button type="button" role="tab" id="pt-txt" data-tab="txt" aria-controls="pp-txt" aria-selected="false" tabindex="-1">文字</button>
+          <button type="button" role="tab" id="pt-back" data-tab="back" aria-controls="pp-back" aria-selected="false" tabindex="-1">背面</button>
+        </div>
+        <form class="pcform" id="pcf">
+          <div class="pp" id="pp-bg" role="tabpanel" aria-labelledby="pt-bg">
+            <fieldset><legend>背景</legend><div class="opts"><label><input type="radio" name="bg" value="fw" checked><span>煙火夜空</span></label><label><input type="radio" name="bg" value="city"><span>城市夜景</span></label><label><input type="radio" name="bg" value="fuji"><span>富士山日出</span></label><label><input type="radio" name="bg" value="gold"><span>香檳金</span></label><label hidden><input type="radio" name="bg" value="photo"><span>我的照片</span></label></div>
+              <label class="upl"><input type="file" id="pcPhoto" accept="image/*">＋ 用自己的照片當背景</label></fieldset>
+            <fieldset><legend>動態效果</legend><div class="opts"><label><input type="radio" name="fx" value="fw" checked><span>煙火綻放</span></label><label><input type="radio" name="fx" value="snow"><span>飄雪</span></label><label><input type="radio" name="fx" value="star"><span>星光閃爍</span></label><label><input type="radio" name="fx" value="none"><span>靜止</span></label></div></fieldset>
+            <fieldset><legend>郵票</legend><div class="opts"><label><input type="radio" name="st" value="fire"><span>煙火</span></label><label><input type="radio" name="st" value="mt" checked><span>富士山</span></label><label><input type="radio" name="st" value="mochi"><span>鏡餅</span></label><label><input type="radio" name="st" value="ume"><span>梅花</span></label></div></fieldset>
+            <fieldset><legend>邊框</legend><div class="opts"><label><input type="radio" name="fr" value="gold" checked><span>金色細框</span></label><label><input type="radio" name="fr" value="wa"><span>和風紅白</span></label><label><input type="radio" name="fr" value="none"><span>無邊框</span></label></div></fieldset>
+          </div>
+          <div class="pp" id="pp-stk" role="tabpanel" aria-labelledby="pt-stk" hidden>
+            <p class="note" style="margin:0">點一下貼紙加到明信片上，再拖到想放的位置，最多 12 張。</p>
+            <div class="stkpal" id="stkPal"></div>
+            <div><button type="button" class="ghost" id="stkClear">清除全部貼紙</button></div>
+          </div>
+          <div class="pp" id="pp-txt" role="tabpanel" aria-labelledby="pt-txt" hidden>
+            <label><span>祝福的話</span><textarea id="pcMsg" maxlength="40" rows="3"></textarea></label>
+            <div class="chips" id="pcChips" style="margin-top:-8px"><button type="button">新年快樂，萬事如意！</button><button type="button">あけましておめでとう！今年もよろしく。</button><button type="button">一起把新的一年過得閃閃發光吧！</button></div>
+            <fieldset><legend>字體</legend><div class="opts"><label><input type="radio" name="font" value="hand" checked><span>手寫風</span></label><label><input type="radio" name="font" value="serif"><span>明體</span></label><label><input type="radio" name="font" value="round"><span>圓體</span></label><label><input type="radio" name="font" value="sans"><span>黑體</span></label></div></fieldset>
+            <fieldset><legend>文字顏色</legend><div class="opts"><label><input type="radio" name="color" value="cream" checked><span><i style="background:#fff8e7"></i>奶油白</span></label><label><input type="radio" name="color" value="gold"><span><i style="background:#e9c46a"></i>香檳金</span></label><label><input type="radio" name="color" value="red"><span><i style="background:#ff6b6b"></i>喜氣紅</span></label><label><input type="radio" name="color" value="navy"><span><i style="background:#1b1b3a"></i>深夜藍</span></label></div></fieldset>
+            <div class="opts"><label><input type="checkbox" id="pcBox" checked><span>文字底框</span></label><button type="button" class="ghost" id="pcBoxReset" style="min-height:40px;padding:6px 14px;font-size:14px">文字框回到原位</button></div>
+            <label><span>署名</span><input type="text" id="pcFrom" maxlength="12" placeholder="你的名字" autocomplete="off"></label>
+          </div>
+          <div class="pp" id="pp-back" role="tabpanel" aria-labelledby="pt-back" hidden>
+            <label><span>寄給</span><input type="text" id="pcTo" maxlength="12" placeholder="收件人的名字" autocomplete="off"></label>
+            <label><span>背面的話</span><textarea id="pcBack" maxlength="120" rows="5" placeholder="寫一段比較長的話給收件人（最多 120 字）"></textarea></label>
+            <p class="note" style="margin:0">署名在「文字」分頁，正反面會一起顯示。</p>
+          </div>
+        </form>
+        <div class="pcbtns">
+          <button type="button" id="pcDl"><svg aria-hidden="true"><use href="#i-down"/></svg><span>下載正面圖片</span></button>
+          <button type="button" class="ghost" id="pcVid"><svg aria-hidden="true"><use href="#i-film"/></svg><span>下載短影片</span></button>
+          <button type="button" class="ghost" id="pcMakeLink"><svg aria-hidden="true"><use href="#i-link"/></svg><span>產生分享連結</span></button>
+          <button type="button" class="ghost" id="pcShare" hidden><svg aria-hidden="true"><use href="#i-share"/></svg><span>分享圖片</span></button>
+        </div>
+        <div class="pclink" id="pcLink" hidden><input type="text" id="pcUrl" readonly aria-label="分享連結"><button type="button" id="pcCopy">複製</button><button type="button" class="ghost" id="pcPreview">預覽對方看到的畫面</button></div>
+        <p class="note pcnote" id="pcNote" aria-live="polite">明信片只在你的瀏覽器裡產生；分享連結把內容存在網址裡，不會上傳到任何地方。</p>
+      </div>
     </div>
   </div>
 </section>
+<div class="pco" id="pco" hidden role="dialog" aria-modal="true" aria-labelledby="pcoT">
+  <div class="pco-in">
+    <p class="pco-t" id="pcoT">你收到一張新年明信片</p>
+    <div class="env" id="env">
+      <div class="env-back"></div>
+      <div class="env-card"><div class="pcflip" id="pcoFlip"><div class="pcflip-in">
+        <div class="pcface"><canvas id="pcoF" width="1500" height="1000" role="img" aria-label="明信片正面"></canvas></div>
+        <div class="pcface back"><canvas id="pcoB" width="1500" height="1000" role="img" aria-label="明信片背面"></canvas></div>
+      </div></div></div>
+      <div class="env-front"><span id="envTo">給 你</span></div>
+      <div class="env-flap"></div>
+      <button type="button" class="seal" id="seal" aria-label="拆開信封">賀</button>
+    </div>
+    <div class="pco-btns" id="pcoBtns" hidden><button type="button" id="pcoTurn">翻到背面</button><button type="button" class="ghost" id="pcoMake">我也要做一張</button><button type="button" class="ghost" id="pcoClose">關閉</button></div>
+  </div>
+</div>
 
 <section id="contact" class="band">
   <svg class="lights" aria-hidden="true"></svg>
@@ -670,11 +785,11 @@ function confetti(n,o){
   for(let i=0;i<n;i++) pieces.push(o?{x:o.x,y:o.y,vx:rnd(o.vx[0],o.vx[1]),vy:rnd(o.vy[0],o.vy[1]),g:o.g,r:rnd(0,6),vr:rnd(-8,8),w:rnd(6,11),h:rnd(10,16),c:cfCols[i%cfCols.length],sw:rnd(0,6)}
     :{x:rnd(0,innerWidth),y:rnd(-innerHeight*.6,-10),vx:rnd(-40,40),vy:rnd(120,260),r:rnd(0,6),vr:rnd(-6,6),w:rnd(6,11),h:rnd(10,16),c:cfCols[i%cfCols.length],sw:rnd(0,6)});
   if(!cfOn){ cfOn=true; let lt=performance.now(); requestAnimationFrame(function f(t){
-    const dt=Math.min(.05,(t-lt)/1000); lt=t; cx2.clearRect(0,0,innerWidth,innerHeight);
+    const dt=Math.min(.05,(t-lt)/1000); lt=t; cx2.save(),cx2.setTransform(1,0,0,1,0,0),cx2.clearRect(0,0,cf.width,cf.height),cx2.restore();
     pieces.forEach(p=>{ p.sw+=dt*4; if(p.g){ p.vy+=p.g*dt; p.vx*=.99; } p.x+=(p.vx+Math.sin(p.sw)*30)*dt; p.y+=p.vy*dt; p.r+=p.vr*dt;
       cx2.save(); cx2.translate(p.x,p.y); cx2.rotate(p.r); cx2.scale(1,Math.cos(p.sw)); cx2.fillStyle=p.c; cx2.fillRect(-p.w/2,-p.h/2,p.w,p.h); cx2.restore(); });
     pieces=pieces.filter(p=>p.y<innerHeight+30);
-    if(pieces.length) requestAnimationFrame(f); else { cfOn=false; cx2.clearRect(0,0,innerWidth,innerHeight); }
+    if(pieces.length) requestAnimationFrame(f); else { cfOn=false; cx2.save(),cx2.setTransform(1,0,0,1,0,0),cx2.clearRect(0,0,cf.width,cf.height),cx2.restore(); }
   }); }
 }
 
@@ -770,9 +885,22 @@ let ac=null;
 const $=id=>document.getElementById(id);
 
 /* ---------- 新年明信片工作室 ---------- */
-const pcv=$('pcv'), pc=pcv.getContext('2d'), PW=1500, PH=1000, pcf=$('pcf');
+(()=>{
+const PW=1500, PH=1000, FXT=5, STILL=1.55;
+const pcv=$('pcv'), fc=pcv.getContext('2d'), bc=$('pcb').getContext('2d'), pcf=$('pcf');
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const FONTS={hand:['"LXGW WenKai TC"',700],serif:['"Noto Serif TC"',900],round:['Huninn',400],sans:['"Noto Sans TC"',700]};
+const fontStr=(f,px)=>`${FONTS[f][1]} ${px}px ${FONTS[f][0]},"Noto Sans TC",sans-serif`;
+const COLORS={cream:'#fff8e7',gold:'#e9c46a',red:'#ff6b6b',navy:'#1b1b3a'};
+const OK={bg:['fw','city','fuji','gold'],fx:['fw','snow','star','none'],st:['fire','mt','mochi','ume'],fr:['gold','wa','none'],font:Object.keys(FONTS),color:Object.keys(COLORS)};
+const P={bg:'fw',fx:'fw',st:'mt',fr:'gold',font:'hand',color:'cream',box:true,bx:null,by:null,msg:'',from:'',to:'',back:'',stk:[]};
+let photo=null, photoN=0, sel=null, flipped=false, boxR=null;
+const note=t=>{ $('pcNote').textContent=t; };
 function seeded(n){ let x=n; return ()=>(x=(x*16807)%2147483647)/2147483647; }
-const val=n=>pcf.querySelector(`input[name="${n}"]:checked`).value;
+function rr(c,x,y,w,h,r){ c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); }
+function wrap(c,text,maxW,max){ const lines=[]; let cur='';
+  for(const ch of text){ if(ch==='\n'){ lines.push(cur); cur=''; continue; } if(c.measureText(cur+ch).width>maxW&&cur&&!'，。！？、；：」』）,.!?)~～'.includes(ch)){ lines.push(cur); cur=ch.trim()?ch:''; } else cur+=ch; }
+  if(cur) lines.push(cur); return lines.slice(0,max); }
 function burstAt(c,x,y,r,col,R){ c.save(); c.translate(x,y); c.strokeStyle=col; c.fillStyle=col; c.lineCap='round';
   for(let i=0;i<36;i++){ const a=i/36*Math.PI*2, l=r*(.75+R()*.25); c.globalAlpha=.85; c.lineWidth=r/45; c.beginPath(); c.moveTo(Math.cos(a)*l*.25,Math.sin(a)*l*.25); c.lineTo(Math.cos(a)*l,Math.sin(a)*l); c.stroke();
     c.globalAlpha=1; c.beginPath(); c.arc(Math.cos(a)*l*1.06,Math.sin(a)*l*1.06,r/30,0,7); c.fill(); } c.restore(); }
@@ -809,49 +937,295 @@ function stampArt(c,k,w,h,R){
   if(k==='ume'){ c.fillStyle='#b8323f'; c.fillRect(0,0,w,h); c.strokeStyle='#4a2a22'; c.lineWidth=7; c.lineCap='round'; c.beginPath(); c.moveTo(0,h*.85); c.quadraticCurveTo(w*.4,h*.7,w*.9,h*.15); c.stroke();
     [[.5,.45,.2],[.8,.25,.12],[.25,.72,.11]].forEach(([x,y,r])=>{ for(let i=0;i<5;i++){ const a=i/5*Math.PI*2-Math.PI/2; c.fillStyle='#fde6ec'; c.beginPath(); c.arc(w*x+Math.cos(a)*w*r*.55,h*y+Math.sin(a)*w*r*.55,w*r*.42,0,7); c.fill(); } c.fillStyle='#e9c46a'; c.beginPath(); c.arc(w*x,h*y,w*r*.25,0,7); c.fill(); }); }
 }
-function stamp(k,R){ const w=210,h=260,o=document.createElement('canvas'); o.width=w; o.height=h; const c=o.getContext('2d');
-  c.fillStyle='#fffdf6'; c.fillRect(0,0,w,h); c.save(); c.beginPath(); c.rect(18,18,w-36,h-70); c.clip(); c.translate(18,18); stampArt(c,k,w-36,h-70,R); c.restore();
+
+const stampCache={};
+function stampImg(k){ if(stampCache[k]) return stampCache[k]; const w=210,h=260,o=document.createElement('canvas'); o.width=w; o.height=h; const c=o.getContext('2d');
+  c.fillStyle='#fffdf6'; c.fillRect(0,0,w,h); c.save(); c.beginPath(); c.rect(18,18,w-36,h-70); c.clip(); c.translate(18,18); stampArt(c,k,w-36,h-70,seeded(7)); c.restore();
   c.fillStyle='#3b2f2f'; c.font='900 30px "Big Shoulders Display",Impact,sans-serif'; c.textAlign='left'; c.textBaseline='middle'; c.fillText(String(ny),20,h-27); c.font='700 20px "Noto Sans TC",sans-serif'; c.textAlign='right'; c.fillText('賀正',w-20,h-27);
   c.globalCompositeOperation='destination-out'; for(let x=0;x<=w;x+=20){ [0,h].forEach(y=>{ c.beginPath(); c.arc(x,y,7,0,7); c.fill(); }); } for(let y=0;y<=h;y+=20){ [0,w].forEach(x=>{ c.beginPath(); c.arc(x,y,7,0,7); c.fill(); }); }
-  return o; }
-function wrapLines(c,text,maxW,max){ const lines=[]; let cur='';
-  for(const ch of text){ if(ch==='\n'){ lines.push(cur); cur=''; continue; } if(c.measureText(cur+ch).width>maxW&&cur&&!'，。！？、；：」』）,.!?)~～'.includes(ch)){ lines.push(cur); cur=ch.trim()?ch:''; } else cur+=ch; }
-  if(cur) lines.push(cur); return lines.slice(0,max); }
-function rrect(c,x,y,w,h,r){ c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); }
-function drawCard(){ const c=pc, bg=val('bg'), st=val('st'), fr=val('fr'), R=seeded(20270101);
-  c.save(); c.clearRect(0,0,PW,PH); SCENES[bg](c,R);
-  // frame
-  if(fr==='gold'){ c.strokeStyle='#e9c46a'; c.lineWidth=6; c.strokeRect(34,34,PW-68,PH-68); c.lineWidth=2; c.strokeRect(50,50,PW-100,PH-100); }
-  if(fr==='wa'){ const seg=40; for(let i=0,x=0;x<PW;x+=seg,i++){ c.fillStyle=i%2?'#fff8e7':'#e63946'; c.fillRect(x,0,seg,22); c.fillRect(PW-x-seg,PH-22,seg,22); }
+  return stampCache[k]=o; }
+function postmark(c,x,y,col){ c.save(); c.translate(x,y); c.rotate(-.18); c.strokeStyle=col; c.fillStyle=col; c.lineWidth=4; c.beginPath(); c.arc(0,0,78,0,7); c.stroke(); c.beginPath(); c.arc(0,0,64,0,7); c.stroke();
+  c.font='900 30px "Big Shoulders Display",Impact,sans-serif'; c.textAlign='center'; c.textBaseline='middle'; c.fillText(ny+'.1.1',0,-14); c.font='700 20px "Noto Sans TC",sans-serif'; c.fillText('新年快樂',0,20);
+  for(let i=0;i<4;i++){ c.beginPath(); c.moveTo(84,-30+i*20); for(let x=84;x<300;x+=20){ c.quadraticCurveTo(x+5,-38+i*20,x+10,-30+i*20); c.quadraticCurveTo(x+15,-22+i*20,x+20,-30+i*20); } c.stroke(); } c.restore(); }
+
+/* 貼紙：每張畫在 -100～100 的範圍內 */
+const STK={
+  goat:['生肖羊',c=>{ c.fillStyle='#fff8e7'; [[-24,14,40],[14,4,46],[50,18,38],[-6,44,36],[34,46,36]].forEach(([x,y,r])=>{ c.beginPath(); c.arc(x,y,r,0,7); c.fill(); });
+    c.fillStyle='#3b2f2f'; [-18,4,28,50].forEach(x=>c.fillRect(x-6,64,12,26));
+    c.fillStyle='#f6e8c8'; c.beginPath(); c.ellipse(-56,-30,28,34,-.35,0,7); c.fill();
+    c.fillStyle='#fff8e7'; c.beginPath(); c.arc(-50,-62,18,0,7); c.fill();
+    c.strokeStyle='#c99a4a'; c.lineWidth=9; c.lineCap='round'; c.beginPath(); c.arc(-28,-60,14,Math.PI*1.1,Math.PI*2.6); c.stroke();
+    c.fillStyle='#f6e8c8'; c.beginPath(); c.ellipse(-26,-28,18,8,.6,0,7); c.fill();
+    c.fillStyle='#3b2f2f'; c.beginPath(); c.arc(-64,-34,5,0,7); c.fill();
+    c.fillStyle='rgba(230,57,70,.55)'; c.beginPath(); c.arc(-68,-16,7,0,7); c.fill(); }],
+  kado:['門松',c=>{ [[0,-95],[-30,-70],[30,-60]].forEach(([x,top])=>{ c.fillStyle='#4f8a3c'; c.beginPath(); c.moveTo(x-16,40); c.lineTo(x-16,top+14); c.lineTo(x+16,top-10); c.lineTo(x+16,40); c.closePath(); c.fill();
+      c.fillStyle='#d8e8b0'; c.beginPath(); c.ellipse(x,top+2,16,7,-.65,0,7); c.fill(); c.strokeStyle='#3d6e2e'; c.lineWidth=3; c.beginPath(); c.moveTo(x-16,top+60); c.lineTo(x+16,top+60); c.stroke(); });
+    c.fillStyle='#2e5e2a'; [[-62,22],[62,22],[-48,4],[50,6]].forEach(([x,y])=>{ c.beginPath(); c.arc(x,y,20,0,7); c.fill(); });
+    c.fillStyle='#c99a4a'; c.fillRect(-60,30,120,64); c.strokeStyle='#8a6a2e'; c.lineWidth=3; for(let x=-50;x<60;x+=12){ c.beginPath(); c.moveTo(x,32); c.lineTo(x,92); c.stroke(); }
+    c.fillStyle='#e63946'; c.fillRect(-62,44,124,10); c.fillRect(-62,72,124,10); }],
+  daruma:['達摩',c=>{ c.fillStyle='#d62839'; c.beginPath(); c.ellipse(0,8,74,88,0,0,7); c.fill();
+    c.fillStyle='#fff8e7'; c.beginPath(); c.ellipse(0,-22,46,38,0,0,7); c.fill();
+    c.strokeStyle='#1b1b3a'; c.lineWidth=5; c.lineCap='round'; c.beginPath(); c.moveTo(-34,-46); c.quadraticCurveTo(-20,-56,-8,-44); c.moveTo(8,-44); c.quadraticCurveTo(20,-56,34,-46); c.stroke();
+    c.fillStyle='#1b1b3a'; c.beginPath(); c.arc(-20,-26,10,0,7); c.fill(); c.lineWidth=3; c.beginPath(); c.arc(20,-26,10,0,7); c.stroke();
+    c.lineWidth=4; c.beginPath(); c.moveTo(-14,-4); c.quadraticCurveTo(0,4,14,-4); c.stroke();
+    c.fillStyle='#e9c46a'; c.font='900 42px "Noto Serif TC",serif'; c.textAlign='center'; c.textBaseline='middle'; c.fillText('福',0,48); }],
+  hong:['紅包',c=>{ c.fillStyle='#d62839'; rr(c,-58,-84,116,168,12); c.fill();
+    c.fillStyle='#a81c2b'; c.beginPath(); c.moveTo(-58,-70); c.quadraticCurveTo(0,-12,58,-70); c.lineTo(58,-72); c.arcTo(58,-84,46,-84,12); c.lineTo(-46,-84); c.arcTo(-58,-84,-58,-72,12); c.closePath(); c.fill();
+    c.fillStyle='#e9c46a'; c.beginPath(); c.arc(0,-22,28,0,7); c.fill(); c.fillStyle='#d62839'; c.font='900 34px "Noto Serif TC",serif'; c.textAlign='center'; c.textBaseline='middle'; c.fillText('福',0,-20);
+    c.strokeStyle='#e9c46a'; c.lineWidth=3; c.beginPath(); c.moveTo(-40,52); c.lineTo(40,52); c.moveTo(-40,64); c.lineTo(40,64); c.stroke(); }],
+  guitar:['吉他',c=>{ c.rotate(-.6); c.scale(.6,.6); c.translate(0,40);
+    c.fillStyle='#5a3a22'; c.fillRect(-9,-150,18,110); c.fillStyle='#3b2416'; rr(c,-14,-182,28,36,6); c.fill();
+    c.fillStyle='#d9965b'; c.beginPath(); c.arc(0,-10,42,0,7); c.fill(); c.beginPath(); c.arc(0,50,54,0,7); c.fill();
+    c.fillStyle='#2b1a10'; c.beginPath(); c.arc(0,16,15,0,7); c.fill(); c.fillStyle='#3b2416'; c.fillRect(-22,66,44,10);
+    c.strokeStyle='rgba(255,248,231,.85)'; c.lineWidth=1.5; [-5,0,5].forEach(x=>{ c.beginPath(); c.moveTo(x,-172); c.lineTo(x,70); c.stroke(); }); }],
+  fire:['煙火',(c,R)=>{ c.fillStyle='#16143a'; c.beginPath(); c.arc(0,0,96,0,7); c.fill(); burstAt(c,-6,6,74,'#e9c46a',R); burstAt(c,46,-46,30,'#ff6b6b',R); }],
+  mochi:['鏡餅',c=>{ c.fillStyle='#e63946'; c.fillRect(-72,50,144,28); c.fillStyle='#fff8e7'; c.fillRect(-62,44,124,10);
+    c.fillStyle='#fff'; c.strokeStyle='#d8ccb0'; c.lineWidth=4; [[0,24,74,30],[0,-14,56,25]].forEach(([x,y,rx,ry])=>{ c.beginPath(); c.ellipse(x,y,rx,ry,0,0,7); c.fill(); c.stroke(); });
+    c.fillStyle='#f4a259'; c.beginPath(); c.arc(0,-54,24,0,7); c.fill(); c.fillStyle='#4f8a3c'; c.beginPath(); c.ellipse(18,-76,18,7,-.5,0,7); c.fill(); }],
+  seal:['謹賀新年',c=>{ c.fillStyle='#c62f3b'; rr(c,-80,-80,160,160,14); c.fill(); c.strokeStyle='#fff1c4'; c.lineWidth=4; rr(c,-68,-68,136,136,8); c.stroke();
+    c.fillStyle='#fff1c4'; c.font='900 54px "Noto Serif TC",serif'; c.textAlign='center'; c.textBaseline='middle'; [['謹',30,-30],['賀',30,32],['新',-30,-30],['年',-30,32]].forEach(([t,x,y])=>c.fillText(t,x,y)); }],
+  ume:['梅花',c=>{ c.strokeStyle='#4a2a22'; c.lineWidth=10; c.lineCap='round'; c.beginPath(); c.moveTo(-90,70); c.quadraticCurveTo(-10,30,80,-70); c.stroke(); c.lineWidth=6; c.beginPath(); c.moveTo(0,22); c.quadraticCurveTo(30,30,60,60); c.stroke();
+    [[-20,-10,36,'#f7b2c4'],[52,-50,28,'#fde6ec'],[58,50,24,'#f7b2c4']].forEach(([x,y,r,col])=>{ for(let i=0;i<5;i++){ const a=i/5*Math.PI*2-Math.PI/2; c.fillStyle=col; c.beginPath(); c.arc(x+Math.cos(a)*r*.58,y+Math.sin(a)*r*.58,r*.46,0,7); c.fill(); } c.fillStyle='#e9c46a'; c.beginPath(); c.arc(x,y,r*.24,0,7); c.fill(); }); }],
+  fuji:['富士山',c=>{ c.fillStyle='#e63946'; c.beginPath(); c.arc(40,-46,30,0,7); c.fill();
+    c.fillStyle='#3b4a8c'; c.beginPath(); c.moveTo(-96,68); c.lineTo(-26,-32); c.lineTo(26,-32); c.lineTo(96,68); c.closePath(); c.fill();
+    c.fillStyle='#fff'; c.beginPath(); c.moveTo(-42,-9); c.lineTo(-26,-32); c.lineTo(26,-32); c.lineTo(42,-9); c.lineTo(24,2); c.lineTo(9,-10); c.lineTo(-8,2); c.lineTo(-25,-8); c.closePath(); c.fill();
+    c.fillStyle='#fff8e7'; [[-58,58,18],[-36,50,22],[-14,60,15],[46,62,16],[66,56,19]].forEach(([x,y,r])=>{ c.beginPath(); c.arc(x,y,r,0,7); c.fill(); }); }],
+  year:[String(ny),c=>{ c.font='900 112px "Big Shoulders Display",Impact,sans-serif'; c.textAlign='center'; c.textBaseline='middle'; c.lineJoin='round'; c.lineWidth=10; c.strokeStyle='#8a5a1c'; c.strokeText(String(ny),0,6);
+    const g=c.createLinearGradient(0,-50,0,50); g.addColorStop(0,'#fff1c4'); g.addColorStop(1,'#e9c46a'); c.fillStyle=g; c.fillText(String(ny),0,6); }]
+};
+const stkCache={};
+function stkImg(k){ if(stkCache[k]) return stkCache[k]; const S=480, a=document.createElement('canvas'); a.width=a.height=S; const x=a.getContext('2d'); x.translate(S/2,S/2); x.scale(2,2); STK[k][1](x,seeded(11));
+  const b=document.createElement('canvas'); b.width=b.height=S; const y=b.getContext('2d'); for(let i=0;i<16;i++){ const an=i/16*Math.PI*2; y.drawImage(a,Math.cos(an)*14,Math.sin(an)*14); }
+  y.globalCompositeOperation='source-in'; y.fillStyle='#fffdf6'; y.fillRect(0,0,S,S); y.globalCompositeOperation='source-over'; y.drawImage(a,0,0); return stkCache[k]=b; }
+
+/* 動態效果：以 5 秒為一輪，可以無縫循環 */
+function fxDraw(c,k,t){ if(k==='none'||!OK.fx.includes(k)) return; c.save();
+  if(k==='fw'){ const R=seeded(99), cols=[[45,92],[355,85],[45,30],[28,90],[200,70],[330,80]]; c.globalCompositeOperation='lighter';
+    for(let i=0;i<6;i++){ const x=PW*(.38+R()*.56), ty=PH*(.1+R()*.32), rad=90+R()*120, h=cols[i], lt=((t-i*FXT/6)%FXT+FXT)%FXT;
+      if(lt<.7){ const q=lt/.7, y=PH-(PH-ty)*(1-(1-q)*(1-q)); c.fillStyle=`hsla(${h[0]},${h[1]}%,82%,.9)`; c.fillRect(x-3,y,6,26); }
+      else if(lt<2.9){ const q=(lt-.7)/2.2, r=rad*(1-Math.pow(1-q,3)); c.fillStyle=`hsla(${h[0]},${h[1]}%,70%,${1-q})`;
+        for(let j=0;j<40;j++){ const an=j/40*Math.PI*2; c.beginPath(); c.arc(x+Math.cos(an)*r,ty+Math.sin(an)*r+q*q*60,5*(1-q)+1.5,0,7); c.fill(); } } } }
+  if(k==='snow'){ const R=seeded(77); c.fillStyle='#fff';
+    for(let i=0;i<120;i++){ const x0=R()*PW, y0=R()*(PH+40), sz=R(), ph=R()*7, m=sz>.7?2:1, y=((y0+t*(PH+40)*m/FXT)%(PH+40))-20, x=x0+Math.sin(t/FXT*Math.PI*2+ph)*22;
+      c.globalAlpha=.45+sz*.5; c.beginPath(); c.arc(x,y,2+sz*5,0,7); c.fill(); } }
+  if(k==='star'){ const R=seeded(55); c.fillStyle='#fff1c4';
+    for(let i=0;i<80;i++){ const x=R()*PW, y=R()*PH*.75, m=1+Math.floor(R()*3), ph=R()*7, big=R()<.18, a=.15+.85*(.5+.5*Math.sin(t/FXT*Math.PI*2*m+ph)); c.globalAlpha=a;
+      if(big){ const r=10+a*10; c.beginPath(); c.moveTo(x,y-r); c.quadraticCurveTo(x,y,x+r,y); c.quadraticCurveTo(x,y,x,y+r); c.quadraticCurveTo(x,y,x-r,y); c.quadraticCurveTo(x,y,x,y-r); c.fill(); }
+      else { c.beginPath(); c.arc(x,y,2.5,0,7); c.fill(); } } }
+  c.restore(); }
+
+const bgCache=new Map();
+function bgLayer(Q){ const usePhoto=Q.bg==='photo'&&photo, key=usePhoto?'photo'+photoN:(OK.bg.includes(Q.bg)?Q.bg:'fw'); if(bgCache.has(key)) return bgCache.get(key);
+  const o=document.createElement('canvas'); o.width=PW; o.height=PH; const c=o.getContext('2d');
+  if(usePhoto){ const sc=Math.max(PW/photo.width,PH/photo.height), w=photo.width*sc, h=photo.height*sc; c.drawImage(photo,(PW-w)/2,(PH-h)/2,w,h);
+    const g=c.createLinearGradient(0,0,0,PH*.5); g.addColorStop(0,'rgba(5,6,15,.6)'); g.addColorStop(1,'rgba(5,6,15,0)'); c.fillStyle=g; c.fillRect(0,0,PW,PH); }
+  else SCENES[key](c,seeded(20270101));
+  if(bgCache.size>8) bgCache.delete(bgCache.keys().next().value); bgCache.set(key,o); return o; }
+
+function msgBox(c,Q){ c.font=fontStr(Q.font,60); const lines=wrap(c,Q.msg.trim()||'新年快樂！',820,4), lh=84;
+  let tw=Math.max(...lines.map(l=>c.measureText(l).width)); if(Q.from){ c.font=fontStr(Q.font,44); tw=Math.max(tw,c.measureText('—— '+Q.from).width); }
+  const w=Math.max(360,Math.ceil(tw)+80), h=lines.length*lh+(Q.from?150:80);
+  return {x:clamp(Q.bx??96,0,PW-w),y:clamp(Q.by??(PH-96-h),0,PH-h),w,h,lines,lh}; }
+
+function drawFront(c,Q,t,ui){ c.save(); c.clearRect(0,0,PW,PH); c.drawImage(bgLayer(Q),0,0); fxDraw(c,Q.fx,t);
+  if(Q.fr==='gold'){ c.strokeStyle='#e9c46a'; c.lineWidth=6; c.strokeRect(34,34,PW-68,PH-68); c.lineWidth=2; c.strokeRect(50,50,PW-100,PH-100); }
+  if(Q.fr==='wa'){ const seg=40; for(let i=0,x=0;x<PW;x+=seg,i++){ c.fillStyle=i%2?'#fff8e7':'#e63946'; c.fillRect(x,0,seg,22); c.fillRect(PW-x-seg,PH-22,seg,22); }
     for(let i=0,y=0;y<PH;y+=seg,i++){ c.fillStyle=i%2?'#fff8e7':'#e63946'; c.fillRect(0,y,22,seg); c.fillRect(PW-22,PH-y-seg,22,seg); } c.strokeStyle='#e9c46a'; c.lineWidth=3; c.strokeRect(40,40,PW-80,PH-80); }
-  // heading
   c.textAlign='left'; c.textBaseline='alphabetic'; c.shadowColor='rgba(0,0,0,.55)'; c.shadowBlur=18;
   c.fillStyle='#fff1c4'; c.font='italic 700 92px "Playfair Display",Georgia,serif'; c.fillText('Happy New Year',100,190);
   c.fillStyle='#e9c46a'; c.font='900 150px "Big Shoulders Display",Impact,sans-serif'; c.fillText(String(ny),104,330); c.shadowBlur=0;
-  // stamp + postmark
-  const sx=PW-300, sy=90; c.save(); c.translate(sx+105,sy+130); c.rotate(.04); c.shadowColor='rgba(0,0,0,.4)'; c.shadowBlur=14; c.drawImage(stamp(st,seeded(7)),-105,-130); c.restore();
-  c.save(); c.translate(sx-10,sy+200); c.rotate(-.18); c.strokeStyle='rgba(255,248,231,.75)'; c.fillStyle='rgba(255,248,231,.85)'; c.lineWidth=4; c.beginPath(); c.arc(0,0,78,0,7); c.stroke(); c.beginPath(); c.arc(0,0,64,0,7); c.stroke();
-  c.font='900 30px "Big Shoulders Display",Impact,sans-serif'; c.textAlign='center'; c.textBaseline='middle'; c.fillText(ny+'.1.1',0,-14); c.font='700 20px "Noto Sans TC",sans-serif'; c.fillText('新年快樂',0,20);
-  for(let i=0;i<4;i++){ c.beginPath(); c.moveTo(84,-30+i*20); for(let x=84;x<300;x+=20) c.quadraticCurveTo(x+5,-38+i*20,x+10,-30+i*20),c.quadraticCurveTo(x+15,-22+i*20,x+20,-30+i*20); c.stroke(); } c.restore();
-  // message box
-  const msg=($('pcMsg').value.trim()||'新年快樂！'), from=$('pcFrom').value.trim();
-  c.font='700 60px "Noto Sans TC",sans-serif'; const lines=wrapLines(c,msg,820,4), lh=84, bw=900, bh=lines.length*lh+(from?150:80), bx=96, by=PH-96-bh;
-  c.fillStyle='rgba(10,9,24,.62)'; rrect(c,bx,by,bw,bh,28); c.fill(); c.strokeStyle='rgba(233,196,106,.6)'; c.lineWidth=2; c.stroke();
-  c.fillStyle='#fff8e7'; c.textBaseline='top'; c.textAlign='left'; lines.forEach((l,i)=>c.fillText(l,bx+40,by+40+i*lh));
-  if(from){ c.fillStyle='#e9c46a'; c.font='700 44px "Noto Sans TC",sans-serif'; c.textAlign='right'; c.fillText('—— '+from,bx+bw-40,by+bh-80); }
-  c.restore();
-  pcv.setAttribute('aria-label','新年明信片預覽：'+msg+(from?'，署名 '+from:'')); }
-let pcRaf=0; const redraw=()=>{ cancelAnimationFrame(pcRaf); pcRaf=requestAnimationFrame(drawCard); };
-pcf.addEventListener('input',redraw); pcf.addEventListener('change',redraw); pcf.addEventListener('submit',e=>e.preventDefault());
-$('pcChips').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; $('pcMsg').value=b.textContent; redraw(); });
-(document.fonts?document.fonts.load('900 40px "Big Shoulders Display"').then(()=>Promise.all(['italic 700 40px "Playfair Display"','700 40px "Noto Sans TC"'].map(f=>document.fonts.load(f)))).catch(()=>{}):Promise.resolve()).then(drawCard);
-drawCard();
-const pcBlob=()=>new Promise(r=>{ drawCard(); pcv.toBlob(r,'image/png'); });
-const pcName='新年明信片-'+ny+'.png';
-$('pcDl').addEventListener('click',async()=>{ const b=await pcBlob(); if(!b) return; const u=URL.createObjectURL(b), a=document.createElement('a'); a.href=u; a.download=pcName; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),4000);
-  $('pcNote').textContent='已下載「'+pcName+'」，可以傳給朋友了！'; chime([1318.5,1760],.3); confetti(70); });
+  c.save(); c.translate(PW-195,220); c.rotate(.04); c.shadowColor='rgba(0,0,0,.4)'; c.shadowBlur=14; c.drawImage(stampImg(Q.st),-105,-130); c.restore();
+  postmark(c,PW-310,290,'rgba(255,248,231,.8)');
+  const m=msgBox(c,Q), dark=Q.color==='navy';
+  if(Q.box){ c.fillStyle=dark?'rgba(255,248,231,.85)':'rgba(10,9,24,.62)'; rr(c,m.x,m.y,m.w,m.h,28); c.fill(); c.strokeStyle='rgba(233,196,106,.6)'; c.lineWidth=2; c.stroke(); }
+  else { c.shadowColor=dark?'rgba(255,255,255,.8)':'rgba(0,0,0,.8)'; c.shadowBlur=16; }
+  c.fillStyle=COLORS[Q.color]; c.font=fontStr(Q.font,60); c.textBaseline='top'; c.textAlign='left'; m.lines.forEach((l,i)=>c.fillText(l,m.x+40,m.y+40+i*m.lh));
+  if(Q.from){ c.fillStyle=dark?'#a3242f':'#e9c46a'; c.font=fontStr(Q.font,44); c.textAlign='right'; c.fillText('—— '+Q.from,m.x+m.w-40,m.y+m.h-80); }
+  c.shadowBlur=0;
+  if(ui&&sel&&sel.t==='box'){ c.setLineDash([14,10]); c.strokeStyle='#fff1c4'; c.lineWidth=3; c.strokeRect(m.x-8,m.y-8,m.w+16,m.h+16); c.setLineDash([]); }
+  Q.stk.forEach((s,i)=>{ c.save(); c.translate(s.x,s.y); c.rotate(s.r); c.shadowColor='rgba(0,0,0,.35)'; c.shadowBlur=14; c.shadowOffsetY=5; c.drawImage(stkImg(s.k),-120*s.s,-120*s.s,240*s.s,240*s.s);
+    if(ui&&sel&&sel.t==='stk'&&sel.i===i){ c.shadowColor='transparent'; c.setLineDash([14,10]); c.strokeStyle='#fff1c4'; c.lineWidth=3; c.strokeRect(-108*s.s,-108*s.s,216*s.s,216*s.s); }
+    c.restore(); });
+  c.restore(); return m; }
+
+function drawBack(c,Q,ui){ c.save(); c.clearRect(0,0,PW,PH); c.fillStyle='#fbf5e6'; c.fillRect(0,0,PW,PH);
+  const R=seeded(3); c.fillStyle='rgba(120,90,40,.06)'; for(let i=0;i<900;i++) c.fillRect(R()*PW,R()*PH,2,2);
+  c.save(); c.beginPath(); c.rect(0,0,PW,PH); c.rect(24,24,PW-48,PH-48); c.clip('evenodd');
+  for(let i=-PH,k=0;i<PW+PH;i+=46,k++){ c.fillStyle=k%2?'#2b3a67':'#e63946'; c.beginPath(); c.moveTo(i,0); c.lineTo(i+28,0); c.lineTo(i+28-PH,PH); c.lineTo(i-PH,PH); c.closePath(); c.fill(); } c.restore();
+  c.textBaseline='alphabetic'; c.textAlign='left'; c.fillStyle='#2b2440'; c.font='italic 700 56px "Playfair Display",Georgia,serif'; c.fillText('Post Card',84,140);
+  c.fillStyle='#8a7a5a'; c.font='700 28px "Noto Sans TC",sans-serif'; c.fillText('明　信　片',88,186);
+  const dx=880; c.strokeStyle='rgba(43,36,64,.35)'; c.lineWidth=2; c.beginPath(); c.moveTo(dx,210); c.lineTo(dx,PH-110); c.stroke();
+  c.strokeStyle='rgba(43,36,64,.14)'; for(let y=300;y<=PH-140;y+=74){ c.beginPath(); c.moveTo(84,y); c.lineTo(dx-50,y); c.stroke(); }
+  const txt=Q.back.trim(); c.font=fontStr(Q.font,46); const lines=wrap(c,txt||(ui?'在「背面」分頁寫下想對收件人說的話⋯':''),dx-160,8);
+  c.fillStyle=txt?'#2b2440':'rgba(43,36,64,.35)'; lines.forEach((l,i)=>c.fillText(l,90,290+i*74));
+  if(Q.from){ c.font=fontStr(Q.font,40); c.textAlign='right'; c.fillStyle='#a3242f'; c.fillText('—— '+Q.from,dx-60,PH-118); c.textAlign='left'; }
+  c.save(); c.translate(PW-195,220); c.rotate(.03); c.shadowColor='rgba(0,0,0,.25)'; c.shadowBlur=10; c.drawImage(stampImg(Q.st),-105,-130); c.restore();
+  postmark(c,PW-430,300,'rgba(59,74,140,.75)');
+  c.fillStyle='#2b2440'; c.font='700 34px "Noto Sans TC",sans-serif'; c.fillText('寄給',dx+60,566);
+  if(Q.to){ c.font=fontStr(Q.font,60); c.fillText(Q.to,dx+160,570); }
+  c.strokeStyle='rgba(43,36,64,.4)'; c.lineWidth=2; [586,686,786].forEach(y=>{ c.beginPath(); c.moveTo(dx+60,y); c.lineTo(PW-90,y); c.stroke(); });
+  c.fillStyle='#8a7a5a'; c.font='700 22px "Noto Sans TC",sans-serif'; c.textAlign='right'; c.fillText('陳慧峯的跨年夜・'+ny,PW-90,PH-64);
+  c.restore(); }
+
+/* ---- 編輯器 ---- */
+$('pcMsg').value='新年快樂！願 '+ny+' 一切順心，天天都有好事發生。';
+function readForm(){ const v=n=>{ const el=pcf.querySelector(`input[name="${n}"]:checked`); return el?el.value:P[n]; };
+  P.bg=v('bg'); P.fx=v('fx'); P.st=v('st'); P.fr=v('fr'); P.font=v('font'); P.color=v('color'); P.box=$('pcBox').checked;
+  P.msg=$('pcMsg').value; P.from=$('pcFrom').value.trim(); P.to=$('pcTo').value.trim(); P.back=$('pcBack').value; }
+const now=()=>reduce?STILL:(performance.now()/1000)%FXT;
+function paint(){ boxR=drawFront(fc,P,P.fx==='none'?STILL:now(),true); drawBack(bc,P,true);
+  pcv.setAttribute('aria-label','明信片正面預覽：'+(P.msg.trim()||'新年快樂！')+(P.from?'，署名 '+P.from:'')+(P.stk.length?'，貼了 '+P.stk.length+' 張貼紙':''));
+  $('pcb').setAttribute('aria-label','明信片背面預覽：'+(P.to?'寄給 '+P.to+'，':'')+(P.back.trim()||'還沒寫內容')); }
+let need=0; function redraw(){ if(need) return; need=requestAnimationFrame(()=>{ need=0; paint(); }); }
+let fontT=0; function ensureFont(Q,cb){ if(!document.fonts) return; clearTimeout(fontT); fontT=setTimeout(()=>{ document.fonts.load(fontStr(Q.font,60),(Q.msg+Q.back+Q.from+Q.to)||'新年快樂').then(cb).catch(()=>{}); },200); }
+
+/* 動畫迴圈：編輯器在畫面內、或收件畫面打開時才跑 */
+let edVis=false, vOpen=false, V=null, loopOn=false, lastF=0;
+const vfc=$('pcoF').getContext('2d'), vbc=$('pcoB').getContext('2d');
+new IntersectionObserver(es=>{ edVis=es[0].isIntersecting; kick(); }).observe($('postcard'));
+const wants=()=>!reduce&&((edVis&&!vOpen&&P.fx!=='none')||(vOpen&&V&&V.fx!=='none'));
+function kick(){ if(loopOn||!wants()) return; loopOn=true; requestAnimationFrame(function f(ts){ if(!wants()){ loopOn=false; return; } requestAnimationFrame(f); if(ts-lastF<33) return; lastF=ts;
+  const t=(ts/1000)%FXT; if(vOpen) drawFront(vfc,V,t,false); else boxR=drawFront(fc,P,t,true); }); }
+
+pcf.addEventListener('input',()=>{ readForm(); redraw(); kick(); ensureFont(P,redraw); });
+pcf.addEventListener('change',()=>{ readForm(); redraw(); kick(); ensureFont(P,redraw); });
+pcf.addEventListener('submit',e=>e.preventDefault());
+$('pcChips').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; $('pcMsg').value=b.textContent; readForm(); redraw(); ensureFont(P,redraw); });
+$('pcBoxReset').addEventListener('click',()=>{ P.bx=P.by=null; redraw(); });
+
+/* 分頁與翻面 */
+const tabs=[...document.querySelectorAll('.pctabs [role=tab]')];
+function setFlip(b){ flipped=b; $('pcFlip').classList.toggle('turned',b); $('pcTurn').textContent=b?'翻到正面':'翻到背面'; $('pcDl').querySelector('span').textContent=b?'下載背面圖片':'下載正面圖片'; pcv.tabIndex=b?-1:0; if(b){ sel=null; tools(); redraw(); } }
+function selTab(tb,focus){ tabs.forEach(x=>{ const on=x===tb; x.setAttribute('aria-selected',String(on)); x.tabIndex=on?0:-1; $(x.getAttribute('aria-controls')).hidden=!on; }); if(focus) tb.focus();
+  const k=tb.dataset.tab; setFlip(k==='back'); pcv.classList.toggle('edit',k==='stk'||k==='txt'); }
+tabs.forEach(tb=>{ tb.addEventListener('click',()=>selTab(tb));
+  tb.addEventListener('keydown',e=>{ const i=tabs.indexOf(tb); if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ e.preventDefault(); selTab(tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length],true); } }); });
+$('pcTurn').addEventListener('click',()=>setFlip(!flipped));
+
+/* 貼紙 */
+const pal=$('stkPal');
+Object.keys(STK).forEach(k=>{ const b=document.createElement('button'); b.type='button'; b.dataset.k=k; b.setAttribute('aria-label','加上貼紙：'+STK[k][0]);
+  const cv=document.createElement('canvas'); cv.width=cv.height=104; cv.setAttribute('aria-hidden','true'); const sp=document.createElement('span'); sp.textContent=STK[k][0]; b.append(cv,sp); pal.appendChild(b); });
+function paintPal(){ pal.querySelectorAll('button').forEach(b=>{ const c=b.querySelector('canvas').getContext('2d'); c.clearRect(0,0,104,104); c.drawImage(stkImg(b.dataset.k),0,0,104,104); }); }
+function tools(){ $('stkTools').hidden=!(sel&&sel.t==='stk'); }
+pal.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; if(P.stk.length>=12){ note('最多 12 張貼紙，可以先刪掉幾張。'); return; }
+  const n=P.stk.length; P.stk.push({k:b.dataset.k,x:PW*.64+((n%4)-1.5)*110,y:PH*.5+((Math.floor(n/4)%3)-1)*130,s:1,r:(Math.random()-.5)*.4});
+  sel={t:'stk',i:P.stk.length-1}; if(flipped) setFlip(false); tools(); redraw(); chime([1568],.15); });
+$('stkClear').addEventListener('click',()=>{ P.stk=[]; sel=null; tools(); redraw(); });
+function act(a){ if(!sel||sel.t!=='stk') return; const s=P.stk[sel.i];
+  if(a==='big') s.s=Math.min(2.5,s.s*1.15); if(a==='small') s.s=Math.max(.4,s.s/1.15); if(a==='rot') s.r=(s.r+Math.PI/12)%(Math.PI*2);
+  if(a==='front'){ P.stk.push(P.stk.splice(sel.i,1)[0]); sel.i=P.stk.length-1; }
+  if(a==='del'){ P.stk.splice(sel.i,1); sel=null; } tools(); redraw(); }
+$('stkTools').addEventListener('click',e=>{ const b=e.target.closest('button[data-a]'); if(b) act(b.dataset.a); });
+
+/* 在明信片上拖曳 */
+function cardPt(e){ const b=pcv.getBoundingClientRect(); return [(e.clientX-b.left)*PW/b.width,(e.clientY-b.top)*PH/b.height]; }
+function hitStk(x,y){ for(let i=P.stk.length-1;i>=0;i--){ const s=P.stk[i], dx=x-s.x, dy=y-s.y, co=Math.cos(-s.r), si=Math.sin(-s.r), lx=dx*co-dy*si, ly=dx*si+dy*co; if(Math.abs(lx)<=100*s.s&&Math.abs(ly)<=100*s.s) return i; } return -1; }
+const inBox=(x,y)=>boxR&&x>=boxR.x&&x<=boxR.x+boxR.w&&y>=boxR.y&&y<=boxR.y+boxR.h;
+let drag=null;
+pcv.addEventListener('pointerdown',e=>{ if(flipped) return; const [x,y]=cardPt(e), i=hitStk(x,y);
+  if(i>=0){ sel={t:'stk',i}; drag={dx:x-P.stk[i].x,dy:y-P.stk[i].y}; }
+  else if(inBox(x,y)){ sel={t:'box'}; drag={dx:x-boxR.x,dy:y-boxR.y}; }
+  else { sel=null; drag=null; }
+  if(drag){ pcv.setPointerCapture(e.pointerId); pcv.style.cursor='grabbing'; e.preventDefault(); }
+  tools(); redraw(); });
+pcv.addEventListener('pointermove',e=>{ const [x,y]=cardPt(e);
+  if(!drag){ pcv.style.cursor=(hitStk(x,y)>=0||inBox(x,y))?'grab':'default'; return; }
+  if(sel.t==='stk'){ const s=P.stk[sel.i]; s.x=clamp(x-drag.dx,0,PW); s.y=clamp(y-drag.dy,0,PH); }
+  else { P.bx=clamp(x-drag.dx,0,PW-boxR.w); P.by=clamp(y-drag.dy,0,PH-boxR.h); }
+  redraw(); });
+const endDrag=()=>{ drag=null; pcv.style.cursor='grab'; };
+pcv.addEventListener('pointerup',endDrag); pcv.addEventListener('pointercancel',endDrag);
+pcv.addEventListener('wheel',e=>{ if(!sel||sel.t!=='stk') return; const [x,y]=cardPt(e); if(hitStk(x,y)!==sel.i) return; e.preventDefault(); const s=P.stk[sel.i]; s.s=clamp(s.s*(e.deltaY<0?1.08:1/1.08),.4,2.5); redraw(); },{passive:false});
+pcv.addEventListener('focus',()=>{ if(!sel){ sel={t:'box'}; tools(); redraw(); } });
+pcv.addEventListener('keydown',e=>{ if(!sel) return; const st=e.shiftKey?40:12, k=e.key; let dx=0, dy=0;
+  if(k==='ArrowLeft') dx=-st; else if(k==='ArrowRight') dx=st; else if(k==='ArrowUp') dy=-st; else if(k==='ArrowDown') dy=st;
+  else if(sel.t==='stk'&&(k==='Delete'||k==='Backspace')){ e.preventDefault(); act('del'); return; }
+  else if(sel.t==='stk'&&(k==='+'||k==='=')){ e.preventDefault(); act('big'); return; }
+  else if(sel.t==='stk'&&(k==='-'||k==='_')){ e.preventDefault(); act('small'); return; }
+  else if(sel.t==='stk'&&(k==='r'||k==='R')){ e.preventDefault(); act('rot'); return; }
+  else if(k==='Escape'){ sel=null; tools(); redraw(); return; } else return;
+  e.preventDefault();
+  if(sel.t==='stk'){ const s=P.stk[sel.i]; s.x=clamp(s.x+dx,0,PW); s.y=clamp(s.y+dy,0,PH); }
+  else if(boxR){ P.bx=clamp(boxR.x+dx,0,PW-boxR.w); P.by=clamp(boxR.y+dy,0,PH-boxR.h); }
+  redraw(); });
+
+/* 自己的照片（只在瀏覽器裡使用） */
+function loadImg(f){ return new Promise((res,rej)=>{ const u=URL.createObjectURL(f), im=new Image();
+  im.onload=()=>{ const sc=Math.min(1,2400/Math.max(im.naturalWidth,im.naturalHeight)), c=document.createElement('canvas'); c.width=Math.max(1,Math.round(im.naturalWidth*sc)); c.height=Math.max(1,Math.round(im.naturalHeight*sc)); c.getContext('2d').drawImage(im,0,0,c.width,c.height); URL.revokeObjectURL(u); res(c); };
+  im.onerror=()=>{ URL.revokeObjectURL(u); rej(new Error('img')); }; im.src=u; }); }
+$('pcPhoto').addEventListener('change',async e=>{ const f=e.target.files&&e.target.files[0]; e.target.value=''; if(!f) return;
+  if(!/^image\//.test(f.type)){ note('請選擇圖片檔。'); return; }
+  try{ photo=await loadImg(f); photoN++; const r=pcf.querySelector('input[name="bg"][value="photo"]'); r.closest('label').hidden=false; r.checked=true; readForm(); redraw(); kick();
+    note('已換成你的照片。照片只在你的瀏覽器裡使用，不會上傳；分享連結也不會包含照片。'); }catch(err){ note('這張照片讀不出來，換一張試試。'); } });
+
+/* 下載圖片、影片 */
+const outC=document.createElement('canvas'); outC.width=PW; outC.height=PH; const oc=outC.getContext('2d');
+function sideBlob(){ if(flipped) drawBack(oc,P,false); else drawFront(oc,P,STILL,false); return new Promise(r=>outC.toBlob(r,'image/png')); }
+function save(blob,name){ const u=URL.createObjectURL(blob), a=document.createElement('a'); a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),4000); }
+$('pcDl').addEventListener('click',async()=>{ const b=await sideBlob(); if(!b) return; const name=`新年明信片-${ny}-${flipped?'背面':'正面'}.png`; save(b,name); note('已下載「'+name+'」。'); chime([1318.5,1760],.3); confetti(60); });
+const vMime=(()=>{ try{ if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream) return ''; return ['video/mp4;codecs=avc1.42E01E','video/mp4','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(m=>MediaRecorder.isTypeSupported(m))||''; }catch(e){ return ''; } })();
+if(!vMime) $('pcVid').hidden=true;
+let recording=false;
+$('pcVid').addEventListener('click',()=>{ if(recording) return; const btn=$('pcVid'), lbl=btn.querySelector('span');
+  let rec, stream; const vc=document.createElement('canvas'); vc.width=1200; vc.height=800; const x=vc.getContext('2d'); x.scale(.8,.8); drawFront(x,P,0,false);
+  try{ stream=vc.captureStream(30); rec=new MediaRecorder(stream,{mimeType:vMime,videoBitsPerSecond:6e6}); }catch(e){ note('這個瀏覽器不支援錄製影片，可以改下載圖片。'); return; }
+  recording=true; btn.disabled=true; const chunks=[];
+  rec.ondataavailable=e=>{ if(e.data&&e.data.size) chunks.push(e.data); };
+  rec.onstop=()=>{ recording=false; btn.disabled=false; lbl.textContent='下載短影片'; const type=vMime.split(';')[0], ext=type==='video/mp4'?'mp4':'webm', name=`新年明信片-${ny}.${ext}`;
+    save(new Blob(chunks,{type}),name); note(`已下載「${name}」${ext==='webm'?'。這是 WebM 格式，如果 LINE 或 IG 傳不上去，可以先轉成 MP4':''}。`); chime([1318.5,1760],.3); };
+  if(P.fx==='none') note('目前是「靜止」效果，影片會是不會動的畫面；可以在「背景」分頁選一個動態效果。');
+  rec.start(); const t0=performance.now();
+  requestAnimationFrame(function f(ts){ const t=Math.max(0,(ts-t0)/1000); if(t>=FXT){ rec.stop(); stream.getTracks().forEach(tr=>tr.stop()); return; }
+    drawFront(x,P,t,false); lbl.textContent='錄製中⋯ '+Math.ceil(FXT-t)+' 秒'; requestAnimationFrame(f); }); });
 try{ if(navigator.canShare&&navigator.canShare({files:[new File([new Blob(['x'])],'a.png',{type:'image/png'})]})){ $('pcShare').hidden=false;
-  $('pcShare').addEventListener('click',async()=>{ const b=await pcBlob(); if(!b) return; try{ await navigator.share({files:[new File([b],pcName,{type:'image/png'})],title:ny+' 新年明信片'}); }catch(e){} }); } }catch(e){}
+  $('pcShare').addEventListener('click',async()=>{ const b=await sideBlob(); if(!b) return; try{ await navigator.share({files:[new File([b],`新年明信片-${ny}.png`,{type:'image/png'})],title:ny+' 新年明信片'}); }catch(e){} }); } }catch(e){}
+
+/* 分享連結：內容編碼在網址 # 後面，不經過伺服器 */
+function enc(Q){ const a=[1,OK.bg.includes(Q.bg)?Q.bg:'fw',Q.fx,Q.st,Q.fr,Q.font,Q.color,Q.box?1:0,Q.bx==null?-1:Math.round(Q.bx),Q.by==null?-1:Math.round(Q.by),Q.msg,Q.from,Q.to,Q.back,
+    Q.stk.map(s=>[s.k,Math.round(s.x),Math.round(s.y),Math.round(s.s*100),Math.round(s.r*100)])];
+  let bin=''; new TextEncoder().encode(JSON.stringify(a)).forEach(b=>{ bin+=String.fromCharCode(b); }); return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
+function dec(str){ try{ const bin=atob(str.replace(/-/g,'+').replace(/_/g,'/')), a=JSON.parse(new TextDecoder().decode(Uint8Array.from(bin,ch=>ch.charCodeAt(0))));
+    if(!Array.isArray(a)||a[0]!==1) return null;
+    const pick=(v,ok)=>ok.includes(v)?v:ok[0], txt=(v,n)=>typeof v==='string'?[...v].slice(0,n).join(''):'', num=(v,lo,hi,d)=>typeof v==='number'&&isFinite(v)?clamp(v,lo,hi):d;
+    return {bg:pick(a[1],OK.bg),fx:pick(a[2],OK.fx),st:pick(a[3],OK.st),fr:pick(a[4],OK.fr),font:pick(a[5],OK.font),color:pick(a[6],OK.color),box:!!a[7],
+      bx:typeof a[8]==='number'&&a[8]>=0?num(a[8],0,PW,null):null, by:typeof a[9]==='number'&&a[9]>=0?num(a[9],0,PH,null):null,
+      msg:txt(a[10],40), from:txt(a[11],12).trim(), to:txt(a[12],12).trim(), back:txt(a[13],120),
+      stk:(Array.isArray(a[14])?a[14]:[]).filter(s=>Array.isArray(s)&&typeof s[0]==='string'&&Object.prototype.hasOwnProperty.call(STK,s[0])).slice(0,12)
+        .map(s=>({k:s[0],x:num(s[1],0,PW,PW/2),y:num(s[2],0,PH,PH/2),s:num(s[3],40,250,100)/100,r:num(s[4],-700,700,0)/100}))}; }catch(e){ return null; } }
+$('pcMakeLink').addEventListener('click',async()=>{ const url=location.origin+location.pathname+'#card='+enc(P); $('pcUrl').value=url; $('pcLink').hidden=false; let ok=false;
+  try{ await navigator.clipboard.writeText(url); ok=true; }catch(e){}
+  note((ok?'連結已複製！':'連結做好了！')+'傳給朋友，對方打開就會看到一個信封，拆開就是你的明信片。'+(P.bg==='photo'?'（照片不會放進連結，對方會看到煙火夜空背景。）':'')); chime([1046.5,1318.5],.25); });
+$('pcCopy').addEventListener('click',async()=>{ try{ await navigator.clipboard.writeText($('pcUrl').value); note('已複製連結。'); }catch(e){ $('pcUrl').select(); note('請手動複製上面的連結。'); } });
+$('pcPreview').addEventListener('click',()=>openViewer(dec(enc(P)),false));
+
+/* 收件人畫面：拆信封 */
+const pco=$('pco'), env=$('env'); let vFromLink=false, vRet=null, vTs=[];
+function paintViewer(){ if(!V) return; drawFront(vfc,V,STILL,false); drawBack(vbc,V,false);
+  $('pcoF').setAttribute('aria-label','明信片正面：'+(V.msg.trim()||'新年快樂！')+(V.from?'，署名 '+V.from:''));
+  $('pcoB').setAttribute('aria-label','明信片背面：'+(V.to?'寄給 '+V.to+'，':'')+(V.back.trim()||'沒有寫內容')); }
+function openViewer(Q,fromLink){ if(!Q) return; V=Q; vFromLink=fromLink; vRet=fromLink?null:document.activeElement; vTs.forEach(clearTimeout); vTs=[];
+  env.className='env'; $('pcoFlip').classList.remove('turned'); $('pcoBtns').hidden=true; $('pcoTurn').textContent='翻到背面'; $('seal').disabled=false;
+  $('envTo').textContent='給 '+(Q.to||'你'); $('pcoT').textContent=Q.from?Q.from+' 寄給你一張新年明信片':'你收到一張新年明信片';
+  paintViewer(); ensureFont(V,paintViewer); pco.hidden=false; document.body.style.overflow='hidden'; vOpen=true; $('seal').focus(); }
+$('seal').addEventListener('click',()=>{ $('seal').disabled=true; env.classList.add('open'); chime([784,1046.5],.25); const d=reduce?0:1;
+  vTs.push(setTimeout(()=>env.classList.add('slide'),650*d), setTimeout(()=>{ env.classList.add('done'); $('pcoBtns').hidden=false; $('pcoTurn').focus(); confetti(160); chime([1046.5,1318.5,1568],.4); kick(); },1750*d)); });
+$('pcoTurn').addEventListener('click',()=>{ const t=$('pcoFlip').classList.toggle('turned'); $('pcoTurn').textContent=t?'翻到正面':'翻到背面'; });
+function closeViewer(){ pco.hidden=true; document.body.style.overflow=''; vOpen=false; V=null; vTs.forEach(clearTimeout);
+  if(vFromLink&&/^#card=/.test(location.hash)) history.replaceState(null,'',location.pathname+location.search); if(vRet&&vRet.focus) vRet.focus(); kick(); }
+$('pcoClose').addEventListener('click',closeViewer);
+$('pcoMake').addEventListener('click',()=>{ closeViewer(); $('postcard').scrollIntoView({behavior:reduce?'auto':'smooth'}); setTimeout(()=>$('pt-bg').focus({preventScroll:true}),reduce?0:600); });
+pco.addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeViewer(); return; }
+  if(e.key==='Tab'){ const f=[...pco.querySelectorAll('button')].filter(b=>!b.disabled&&b.getClientRects().length); if(!f.length) return; const a=f[0], z=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===a){ e.preventDefault(); z.focus(); } else if(!e.shiftKey&&document.activeElement===z){ e.preventDefault(); a.focus(); } } });
+function fromHash(){ const m=location.hash.match(/^#card=([A-Za-z0-9_-]+)$/); if(!m) return; const Q=dec(m[1]); if(Q) openViewer(Q,true); else note('這個明信片連結好像不完整，沒辦法打開。'); }
+addEventListener('hashchange',fromHash);
+
+/* 開始 */
+readForm(); paintPal(); paint(); fromHash(); kick();
+(document.fonts?Promise.all(['900 40px "Big Shoulders Display"','italic 700 40px "Playfair Display"','700 40px "Noto Sans TC"','900 40px "Noto Serif TC"',fontStr(P.font,60)].map(f=>document.fonts.load(f,'新年快樂2027Happy'))).catch(()=>{}):Promise.resolve())
+  .then(()=>{ for(const k in stkCache) delete stkCache[k]; for(const k in stampCache) delete stampCache[k]; bgCache.clear(); paintPal(); paint(); ensureFont(P,redraw); if(vOpen) paintViewer(); });
+})();
 
 /* ---------- copy contact ---------- */
 document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
@@ -954,7 +1328,7 @@ status(); clockText();
 
 /* ---------- opening countdown (once) ---------- */
 (()=>{ let seen=false; try{ seen=localStorage.getItem('hf-intro')==='1'; }catch(e){}
-  if(seen||reduce) return;
+  if(seen||reduce||/^#card=/.test(location.hash)) return;
   const box=$('intro'), num=$('introN'), txt=$('introT'), ts=[]; box.hidden=false; $('introSkip').focus();
   const show=(v,t)=>{ num.textContent=v; num.classList.remove('go'); void num.offsetWidth; num.classList.add('go'); if(t) txt.textContent=t; };
   function end(){ ts.forEach(clearTimeout); try{ localStorage.setItem('hf-intro','1'); }catch(e){} box.classList.add('out'); setTimeout(()=>{ box.hidden=true; },600);

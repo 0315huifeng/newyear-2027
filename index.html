@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>陳慧峯的跨年夜</title>
-<meta name="claude:search" content="一個以跨年夜為主題的個人介紹網站：開場有 3、2、1 大字倒數，夜空可以點擊施放煙火、用游標揮出仙女棒火花、拉響拉炮，點城市中的大樓會亮燈拼出 2027。包含關於我、技能與興趣、小遊戲、聯絡等區塊，有搖籤筒抽新年籤、放上唱盤旋轉的黑膠唱片、吉他和弦、跟著節拍刷和弦的節奏遊戲，以及寫賀卡後折成信封飛上夜空、把新年願望變成星星的許願星。風格是香檳金與暖紅的午夜跨年派對，側邊導覽列可顯示訪客人數。">
+<meta name="claude:search" content="一個以跨年夜為主題的個人介紹網站：開場有 3、2、1 大字倒數，夜空可以點擊施放煙火、用游標揮出仙女棒火花、拉響拉炮，點城市中的大樓會亮燈拼出 2027。包含關於我、技能與興趣、小遊戲、聯絡等區塊，有搖籤筒抽新年籤、放上唱盤旋轉的黑膠唱片、跟著節拍刷和弦的節奏遊戲，以及寫賀卡後折成信封飛上夜空、把新年願望變成星星的許願星。風格是香檳金與暖紅的午夜跨年派對，側邊導覽列可顯示訪客人數。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Noto+Sans+TC:wght@400;700;900&family=Noto+Serif+TC:wght@700;900&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
@@ -186,10 +186,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .ints{display:grid;gap:12px;margin:14px 0 20px}
 .ints div{display:flex;gap:14px;align-items:flex-start}
 .ints i{flex:none;width:40px;height:40px;border-radius:12px;background:var(--bg);display:grid;place-items:center;font-style:normal;color:var(--gold);font-weight:900}
-.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
-.keys button{border-radius:16px;background:var(--cham);color:#1a1d3a;padding:14px 4px;min-height:96px;display:grid;place-items:center;transition:transform .08s,background .08s;background-image:repeating-linear-gradient(90deg,transparent 0 14%,rgba(26,29,58,.18) 14% calc(14% + 2px))}
-.keys b{display:block;font-size:34px;line-height:1}
-.keys small{font-size:13px;font-weight:400}
 .deck{display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:14px 18px;align-items:center;margin-top:12px}
 .songs{display:grid;gap:8px;grid-column:1/-1}
 .rec{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;width:100%;background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 12px;font-weight:400}
@@ -227,7 +223,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 button.mini{min-height:36px;padding:4px 12px;font-size:14px;margin-left:6px}
 .list span{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
 .list a{color:var(--ink);text-decoration-color:var(--gold)}
-.keys button.on{background:var(--gold);transform:translateY(4px)}
 @media(max-width:780px){.sk{grid-template-columns:minmax(0,1fr)}}
 
 /* game */
@@ -522,8 +517,6 @@ footer p{font-family:var(--serif);font-size:clamp(26px,4vw,40px);font-weight:900
         </div>
         <h3>興趣</h3>
         <div class="ints" id="ints"></div>
-        <p class="note">試試看：刷一段我最常練的和弦進行 C → G → Am → F（也可以按鍵盤 A S D F）</p>
-        <div class="keys" id="keys"></div>
       </div>
     </div>
   </div>
@@ -748,13 +741,11 @@ const skills=[['Python',1],['Unity',1],['邊緣 AI 推論',1],['Firebase / Fires
 document.getElementById('chips').innerHTML=skills.map(([s,h])=>`<span class="${h?'hot':''}">${s}</span>`).join('');
 const songs=[['花束','Hanataba・第 2 張單曲','4:47'],['高嶺の花子さん','Takane no Hanako-san・第 8 張單曲','4:55'],['幸せ','Shiawase・《Super Star》','6:38']];
 document.getElementById('songs').innerHTML=songs.map(s=>`<div><b>《${s[0]}》</b><small>${s[1]}</small><span class="num">${s[2]}</span></div>`).join('');
-const ints=[['♪','木吉他與音樂','民謠指彈、和弦進行，打完程式後彈幾曲是我沉澱思緒的儀式。'],['⚙','把科技應用成日常工具','從吉他音遊到離床偵測，喜歡讓程式解決生活裡的真實問題。'],['和','日本文化','J-Pop、日本樂團與生活美學，跨年也特別有感。'],['廚','下廚料理','閒暇時走進廚房做家常料理。'],['LoL','英雄聯盟','和朋友在召喚峽谷開黑，ID 哈密瓜#6302。']];
+const ints=[['♪','吉他與音樂','平常喜歡聽音樂、彈吉他，最常彈唱 back number 的歌。'],['⚙','把科技應用成日常工具','從吉他音遊到離床偵測，喜歡讓程式解決生活裡的真實問題。'],['和','日本文化','喜歡日本樂團與生活美學，歡迎來跟我聊日文歌。'],['廚','下廚料理','閒暇時間喜歡自己下廚，煮點家常料理。'],['遊','打遊戲','和朋友一起打英雄聯盟，ID 哈密瓜#6302。']];
 document.getElementById('ints').innerHTML=ints.map(t=>`<div><i>${t[0]}</i><span><b>${t[1]}</b><br><span class="note" style="font-size:15px">${t[2]}</span></span></div>`).join('');
 
-/* ---------- guitar chords ---------- */
+/* ---------- guitar chord sounds (used by the rhythm game) ---------- */
 const notes=[['C','新年晨光',[130.81,164.81,196,261.63,329.63],'a'],['G','跨年煙火',[98,123.47,146.83,196,246.94,392],'s'],['Am','冬夜回憶',[110,164.81,220,261.63,329.63],'d'],['F','新年願景',[87.31,130.81,174.61,220,261.63,349.23],'f']];
-const keysEl=document.getElementById('keys');
-keysEl.innerHTML=notes.map((n,i)=>`<button type="button" data-i="${i}" aria-label="${n[0]} 和弦"><span><b class="num">${n[0]}</b><small>${n[1]}</small></span></button>`).join('');
 let ac=null;
 function play(i){
   try{
@@ -766,11 +757,7 @@ function play(i){
       o.connect(lp).connect(g).connect(ac.destination); o.start(t); o.stop(t+1.9);
     });
   }catch(e){}
-  const b=keysEl.children[i]; b.classList.add('on'); setTimeout(()=>b.classList.remove('on'),160);
 }
-keysEl.addEventListener('pointerdown',e=>{ const b=e.target.closest('button'); if(b) play(+b.dataset.i); });
-keysEl.addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ')&&e.target.dataset.i){ e.preventDefault(); play(+e.target.dataset.i);} });
-document.addEventListener('keydown',e=>{ if(e.target.matches?.('input,textarea')||e.repeat||run) return; const i=notes.findIndex(n=>n[3]===e.key.toLowerCase()); if(i>=0) play(i); });
 
 /* ---------- game: 跨年和弦節奏 ---------- */
 const $=id=>document.getElementById(id);

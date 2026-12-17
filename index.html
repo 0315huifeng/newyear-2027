@@ -210,8 +210,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .fxn{position:absolute;top:38%;color:var(--gold);font-size:20px;pointer-events:none;animation:note 2s ease-out forwards}
 @keyframes note{from{opacity:0;transform:none}20%{opacity:1}to{opacity:0;transform:translate(var(--dx),-80px) rotate(var(--r))}}
 .np{margin:0;font-size:15px}
-.mvhost{position:relative}
-.mv{position:absolute;inset:0;z-index:2;background:var(--card);border-radius:22px;padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:14px;animation:mvin .35s ease-out}
+.mvhost.mvon>:not(.mv){display:none}
+.mv{display:flex;flex-direction:column;gap:14px;animation:mvin .35s ease-out}
 .mv[hidden]{display:none}
 @keyframes mvin{from{opacity:0;transform:translateY(12px)}}
 .mvhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
@@ -219,6 +219,28 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .mvbox{aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 0 0 2px var(--gold)}
 .mvbox iframe{display:block;width:100%;height:100%;border:0}
 .mvbox p{color:var(--ink);padding:16px;margin:0}
+.mvbox>div,.mvbox iframe{display:block;width:100%;height:100%;border:0}
+.ctl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cbtn{width:44px;height:44px;padding:0;display:grid;place-items:center;flex:none}
+.cbtn svg{width:20px;height:20px;fill:currentColor}
+.cmain{width:52px;height:52px}
+.seek{flex:1 1 180px;display:flex;align-items:center;gap:10px}
+.seek input{flex:1;padding:0;border:0;background:none;accent-color:var(--gold);height:44px}
+.seek span{font-size:16px;color:var(--mute);white-space:nowrap}
+.info{position:relative;overflow:hidden;border-radius:16px;padding:16px 18px;background:linear-gradient(135deg,#2a2346,#1b1b3a);box-shadow:inset 0 0 0 1px var(--line)}
+.info::before{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--p,0%);background:linear-gradient(90deg,rgba(233,196,106,.05),rgba(233,196,106,.16));transition:width .3s linear;pointer-events:none}
+.ihead{position:relative;display:flex;gap:8px;flex-wrap:wrap}
+.ihead span{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--bg);color:var(--gold)}
+.ihead span+span{color:var(--cham)}
+.ifact{position:relative;margin:12px 0 10px;font-size:17px;line-height:1.6;min-height:3.2em}
+.ifact.in{animation:factin .6s ease-out}
+@keyframes factin{from{opacity:0;transform:translateY(10px);filter:blur(4px)}}
+.idots{position:relative;display:flex;gap:6px}
+.idots i{width:22px;height:4px;border-radius:2px;background:var(--line);transition:background .3s}
+.idots i.on{background:var(--gold)}
+.tt.paused .disc{animation-play-state:paused}
+.tt.paused .arm{transform:rotate(4deg)}
+@media(prefers-reduced-motion:reduce){.ifact.in{animation:none}}
 @media(prefers-reduced-motion:reduce){.mv{animation:none}}
 button.mini{min-height:36px;padding:4px 12px;font-size:14px;margin-left:6px}
 .list span{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
@@ -513,7 +535,18 @@ footer p{font-family:var(--serif);font-size:clamp(26px,4vw,40px);font-weight:900
         <div class="mv" id="mv" hidden>
           <div class="mvhead"><b id="mvTitle">官方 MV</b><button type="button" class="ghost mini" id="mvClose">收起 MV</button></div>
           <div class="mvbox" id="mvBox"></div>
-          <p class="note" id="mvNote">影片由 back number 官方 YouTube 頻道提供。</p>
+          <div class="ctl" role="group" aria-label="播放控制">
+            <button type="button" class="ghost cbtn" id="cPrev" aria-label="上一首"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+            <button type="button" class="cbtn cmain" id="cPlay" aria-label="暫停"><svg viewBox="0 0 24 24"><path id="cIcon" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+            <button type="button" class="ghost cbtn" id="cNext" aria-label="下一首"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+            <div class="seek"><input type="range" id="cSeek" min="0" max="1000" value="0" aria-label="播放進度"><span class="num" id="cTime">0:00 / 0:00</span></div>
+          </div>
+          <div class="info" id="info">
+            <div class="ihead"><span id="iRel"></span><span id="iAlb"></span></div>
+            <p class="ifact" id="iFact"></p>
+            <div class="idots" id="iDots" aria-hidden="true"></div>
+          </div>
+          <p class="note" id="mvNote">影片由 back number 官方 YouTube 頻道提供；歌曲資料參考日文維基百科。</p>
         </div>
         <h3>興趣</h3>
         <div class="ints" id="ints"></div>
@@ -954,24 +987,50 @@ songsEl.innerHTML=songs.map((s,i)=>`<button type="button" class="rec" data-i="${
 let cur=-1, noteT=0;
 /* 官方影片：花束、高嶺の花子さん 為 BackNumberVEVO 官方 MV；幸せ 為 back number - Topic 官方音源 */
 const mvs=[['meZPD28Y7xE','官方 MV'],['SII-S-zCg-c','官方 MV'],['1GaoCAc2N-A','官方音源']];
-const mv=$('mv'), mvBox=$('mvBox'), noEmbed=/claude/.test(location.hostname);
-function stopRec(msg){ cur=-1; clearInterval(noteT); tt.classList.remove('on'); songsEl.querySelectorAll('.rec').forEach(x=>x.setAttribute('aria-pressed','false')); mvBox.replaceChildren(); mv.hidden=true; $('np').textContent=msg; }
-function showMv(i){ const [id,kind]=mvs[i]; $('mvTitle').textContent='《'+songs[i][0]+'》'+kind; mvBox.replaceChildren();
-  if(noEmbed){ const t=document.createElement('p'); t.innerHTML='這個預覽環境不能嵌入 YouTube，請到 <a href="https://0315huifeng.github.io/newyear-2027/" target="_blank" rel="noopener">GitHub Pages 網站</a> 或 <a target="_blank" rel="noopener">YouTube</a> 收聽。'; t.lastElementChild.href='https://www.youtube.com/watch?v='+id; mvBox.appendChild(t); }
-  else { const f=document.createElement('iframe'); f.title='back number《'+songs[i][0]+'》'+kind; f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen=true; f.referrerPolicy='strict-origin-when-cross-origin';
-    f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&playsinline=1'; mvBox.appendChild(f); }
-  mv.hidden=false; const r=mv.getBoundingClientRect(); if(r.top>innerHeight-120||r.bottom<80) mv.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}); }
-$('mvClose').addEventListener('click',()=>{ stopRec('MV 收起來了，再挑一張唱片吧。'); songsEl.querySelector('.rec')?.focus(); });
-songsEl.addEventListener('click',e=>{ const b=e.target.closest('.rec'); if(!b) return; const i=+b.dataset.i; clearInterval(noteT);
-  if(cur===i){ stopRec('唱片收起來了，再挑一張吧。'); return; }
-  songsEl.querySelectorAll('.rec').forEach(x=>x.setAttribute('aria-pressed','false'));
-  cur=i; b.setAttribute('aria-pressed','true'); tt.classList.remove('on'); void tt.offsetWidth; tt.style.setProperty('--lab',labs[i]); tt.classList.add('on');
+/* 歌曲資料：日文維基百科（back number、花束、高嶺の花子さん、スーパースター 條目） */
+const info=[
+  {rel:'2011.06.22・第 2 張單曲',alb:'專輯《スーパースター》',facts:['back number 主流出道後的第 2 張單曲，Oricon 週榜最高第 18 名。','收錄在主流首張專輯《スーパースター》（2011.10.26），排在第 3 首。','曾是 TBS 音樂節目《COUNT DOWN TV》2011 年 5 月的片尾曲。','串流播放突破 5 億次，拿到日本唱片協會的「鑽石」認證。']},
+  {rel:'2013.06.26・第 8 張單曲',alb:'專輯《ラブストーリー》',facts:['back number 的第 8 張單曲，Oricon 週榜最高第 11 名。','收錄在第 4 張專輯《ラブストーリー》（2014.03.26）。','串流播放突破 5 億次，拿到日本唱片協會的「鑽石」認證。','2022 年 NHK 紅白歌合戰上，back number 唱了這首歌。']},
+  {rel:'2011.04.06・出道單曲收錄',alb:'專輯《スーパースター》',facts:['最早收錄在 back number 的主流出道單曲〈はなびら〉（2011.04.06）。','也收錄在主流首張專輯《スーパースター》，排在第 12 首。','全長約 6 分 37 秒，是這三首裡最長的一首。']}];
+const mv=$('mv'), mvBox=$('mvBox'), host=mv.parentElement, noEmbed=/claude/.test(location.hostname);
+const fmt=t=>{ t=Math.max(0,Math.floor(t||0)); return Math.floor(t/60)+':'+String(t%60).padStart(2,'0'); };
+let yt=null, ytReady=null, ytTick=0, dragging=false, factI=-1;
+function loadYT(){ if(ytReady) return ytReady; ytReady=new Promise(res=>{ if(window.YT&&YT.Player) return res(); window.onYouTubeIframeAPIReady=res; const sc=document.createElement('script'); sc.src='https://www.youtube.com/iframe_api'; document.head.appendChild(sc); }); return ytReady; }
+function setIcon(playing){ $('cIcon').setAttribute('d',playing?'M7 5h4v14H7zM13 5h4v14h-4z':'M8 5v14l11-7z'); $('cPlay').setAttribute('aria-label',playing?'暫停':'播放'); tt.classList.toggle('paused',!playing); }
+function showFact(n){ const f=info[cur].facts; n=Math.min(f.length-1,Math.max(0,n)); if(n===factI) return; factI=n; const el=$('iFact'); el.textContent=f[n]; el.classList.remove('in'); void el.offsetWidth; el.classList.add('in'); [...$('iDots').children].forEach((d,k)=>d.classList.toggle('on',k<=n)); }
+function update(){ if(!yt||cur<0||!yt.getDuration) return; const d=yt.getDuration()||0, t=yt.getCurrentTime()||0, p=d?t/d:0;
+  if(!dragging) $('cSeek').value=Math.round(p*1000); $('cTime').textContent=fmt(t)+' / '+fmt(d); $('info').style.setProperty('--p',(p*100).toFixed(1)+'%'); showFact(Math.floor(p*info[cur].facts.length)); }
+function setInfo(i){ $('iRel').textContent=info[i].rel; $('iAlb').textContent=info[i].alb; $('iDots').innerHTML=info[i].facts.map(()=>'<i></i>').join(''); factI=-1; showFact(0); $('cSeek').value=0; $('cTime').textContent='0:00 / '+songs[i][2]; $('info').style.setProperty('--p','0%'); }
+function stopRec(msg){ cur=-1; clearInterval(noteT); clearInterval(ytTick); tt.classList.remove('on','paused'); songsEl.querySelectorAll('.rec').forEach(x=>x.setAttribute('aria-pressed','false'));
+  try{ yt&&yt.stopVideo(); }catch(e){} mv.hidden=true; host.classList.remove('mvon'); $('np').textContent=msg; }
+async function showMv(i){ const [id,kind]=mvs[i]; $('mvTitle').textContent='《'+songs[i][0]+'》'+kind; setInfo(i);
+  mv.hidden=false; host.classList.add('mvon'); const r=mv.getBoundingClientRect(); if(r.top>innerHeight-120||r.bottom<80) mv.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+  if(noEmbed){ mvBox.innerHTML='<p>這個預覽環境不能嵌入 YouTube，請到 GitHub Pages 網站收聽。</p>'; return; }
+  await loadYT(); if(cur!==i) return;
+  if(yt){ yt.loadVideoById(id); }
+  else { const d=document.createElement('div'); mvBox.replaceChildren(d);
+    yt=new YT.Player(d,{videoId:id,host:'https://www.youtube-nocookie.com',playerVars:{autoplay:1,rel:0,playsinline:1},events:{
+      onReady:e=>{ e.target.getIframe().title='back number 官方影片播放器'; },
+      onStateChange:e=>{ const S=YT.PlayerState; if(e.data===S.PLAYING){ setIcon(true); clearInterval(ytTick); ytTick=setInterval(update,250); update(); }
+        else if(e.data===S.PAUSED){ setIcon(false); clearInterval(ytTick); update(); }
+        else if(e.data===S.ENDED){ clearInterval(ytTick); update(); confetti(50); const n=(cur+1)%songs.length; pick(n); } } }}); }
+  setIcon(true); }
+function pick(i){ clearInterval(noteT); if(cur===i){ stopRec('唱片收起來了，再挑一張吧。'); return; }
+  songsEl.querySelectorAll('.rec').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.i===i)));
+  cur=i; tt.classList.remove('on','paused'); void tt.offsetWidth; tt.style.setProperty('--lab',labs[i]); tt.classList.add('on');
   $('np').textContent='唱盤上：《'+songs[i][0]+'》・'+mvs[i][1]+'播放中';
   showMv(i);
   if(reduce) return; let k=0;
   noteT=setInterval(()=>{ if(cur<0||++k>16){ clearInterval(noteT); return; } const n=document.createElement('span'); n.className='fxn'; n.textContent=Math.random()<.5?'♪':'♫';
-    n.style.left=rnd(30,70)+'%'; n.style.setProperty('--dx',rnd(-50,50)+'px'); n.style.setProperty('--r',rnd(-30,30)+'deg'); tt.appendChild(n); setTimeout(()=>n.remove(),2000); },450);
-});
+    n.style.left=rnd(30,70)+'%'; n.style.setProperty('--dx',rnd(-50,50)+'px'); n.style.setProperty('--r',rnd(-30,30)+'deg'); tt.appendChild(n); setTimeout(()=>n.remove(),2000); },450); }
+$('mvClose').addEventListener('click',()=>{ stopRec('MV 收起來了，再挑一張唱片吧。'); songsEl.querySelector('.rec')?.focus(); });
+songsEl.addEventListener('click',e=>{ const b=e.target.closest('.rec'); if(b) pick(+b.dataset.i); });
+$('cPlay').addEventListener('click',()=>{ if(!yt||!yt.getPlayerState) return; yt.getPlayerState()===YT.PlayerState.PLAYING?yt.pauseVideo():yt.playVideo(); });
+$('cPrev').addEventListener('click',()=>pick((cur+songs.length-1)%songs.length));
+$('cNext').addEventListener('click',()=>pick((cur+1)%songs.length));
+const seek=$('cSeek');
+seek.addEventListener('input',()=>{ dragging=true; if(yt&&yt.getDuration){ const d=yt.getDuration(); $('cTime').textContent=fmt(d*seek.value/1000)+' / '+fmt(d); } });
+seek.addEventListener('change',()=>{ dragging=false; if(yt&&yt.seekTo) yt.seekTo(yt.getDuration()*seek.value/1000,true); });
 
 /* ---------- wish stars ---------- */
 const sky=$('wishsky'); let wishes=[];

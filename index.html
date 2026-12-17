@@ -388,7 +388,7 @@ footer p{font-family:var(--serif);font-size:clamp(26px,4vw,40px);font-weight:900
       <i>✦</i>
     </div>
     <b>陳慧峯</b>
-    <small class="r">資工系四年級學生・2027 跨年特別版</small>
+    <small class="r">資工系四年級學生</small>
     <small>音樂與吉他愛好者・日本文化</small>
   </div>
   <nav id="links" aria-label="區塊">
@@ -683,7 +683,7 @@ const now0=new Date(); const ny=now0.getFullYear()+1;
 document.getElementById('hnyY').textContent=ny;
 const pad=n=>String(n).padStart(2,'0');
 /* [名稱, 1/1 當天的 UTC 時差, 經度, 緯度, 標籤朝上] */
-const CITIES=[['聖誕島',14,-157.4,1.9],['奧克蘭',13,174.8,-36.8],['雪梨',11,151.2,-33.9],['東京',9,139.7,35.7],['台北',8,121.5,25.0],['曼谷',7,100.5,13.8],['新德里',5.5,77.2,28.6],['杜拜',4,55.3,25.2],['巴黎',1,2.35,48.9,1],['倫敦',0,-0.13,51.5],['里約',-3,-43.2,-22.9],['紐約',-5,-74,40.7],['洛杉磯',-8,-118.2,34.1],['檀香山',-10,-157.9,21.3]];
+const CITIES=[['聖誕島',14,-157.4,1.9],['奧克蘭',13,174.8,-36.8],['雪梨',11,151.2,-33.9],['東京',9,139.7,35.7],['台北',8,121.5,25.0,1],['曼谷',7,100.5,13.8],['新德里',5.5,77.2,28.6],['杜拜',4,55.3,25.2],['巴黎',1,2.35,48.9,1],['倫敦',0,-0.13,51.5],['里約',-3,-43.2,-22.9],['紐約',-5,-74,40.7],['洛杉磯',-8,-118.2,34.1],['檀香山',-10,-157.9,21.3]];
 const nyAt=off=>Date.UTC(ny,0,1)-off*3600e3;
 const pStart=nyAt(14)-3600e3, pEnd=nyAt(-10)+3600e3;
 let sel=4, live=true, pv=0, celebrated={};
@@ -906,6 +906,9 @@ function drawMap(){ if(!MW) return; const t=vnow(); wx.clearRect(0,0,MW,MH);
   if(land){ for(const [lon,lat] of land){ if(lon%step||((LAT0-lat)%step)) continue; const [x,y]=proj(lon,lat), lit=t>=nyAt(zoneOf(lon));
       wx.fillStyle=lit?'rgba(233,196,106,.95)':'rgba(150,140,190,.38)'; wx.beginPath(); wx.arc(x*MW,y*MH,r,0,7); wx.fill(); } }
   else { wx.strokeStyle='rgba(150,140,190,.18)'; for(let lon=-180;lon<=180;lon+=30){ const x=proj(lon,0)[0]*MW; wx.beginPath(); wx.moveTo(x,0); wx.lineTo(x,MH); wx.stroke(); } }
+  { const TW=[[121,25.3],[121.6,25.3],[122,25],[121.85,24.5],[121.6,24],[121.4,23.2],[121,22.6],[120.85,21.9],[120.7,22.3],[120.3,22.6],[120.1,23.1],[120.15,23.7],[120.4,24.3],[120.7,24.7]], k=MW<500?3.2:2.2, lit=t>=nyAt(8);
+    wx.beginPath(); TW.forEach(([lon,lat],i)=>{ const [x,y]=proj(121.5+(lon-121.5)*k,25+(lat-25)*k); i?wx.lineTo(x*MW,y*MH):wx.moveTo(x*MW,y*MH); }); wx.closePath();
+    wx.shadowColor=lit?'rgba(233,196,106,.9)':'rgba(246,232,200,.5)'; wx.shadowBlur=10; wx.fillStyle=lit?'#e9c46a':'rgba(246,232,200,.8)'; wx.fill(); wx.shadowBlur=0; wx.strokeStyle='#e9c46a'; wx.lineWidth=1; wx.stroke(); }
   const h=(t%86400000)/3600000; let mlon=-h*15; while(mlon<-180) mlon+=360; const mx=proj(mlon,0)[0]*MW;
   const g=wx.createLinearGradient(mx-18,0,mx+18,0); g.addColorStop(0,'rgba(233,196,106,0)'); g.addColorStop(.5,'rgba(233,196,106,.35)'); g.addColorStop(1,'rgba(233,196,106,0)');
   wx.fillStyle=g; wx.fillRect(mx-18,0,36,MH); wx.fillStyle='rgba(255,241,196,.9)'; wx.fillRect(mx-.75,0,1.5,MH);

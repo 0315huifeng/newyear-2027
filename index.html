@@ -978,7 +978,7 @@ $('wish').addEventListener('submit',e=>{ e.preventDefault(); const inp=$('wishIn
 
 /* ---------- Firebase 訪客人數 ---------- */
 /* 把 Firebase 專案設定的 apiKey 和 projectId 貼在下面，並在 Firestore 設好安全規則 */
-const FIREBASE={apiKey:'',projectId:''};
+const FIREBASE={apiKey:'AIzaSyDl8PDgcsBAXcS0kXQER--i8sGiMoB4XQk',projectId:'vibe-coding-website'};
 (async()=>{ const el=$('vcount'), note=$('vnote');
   if(!FIREBASE.apiKey||!FIREBASE.projectId){ note.textContent='連接 Firebase 後顯示'; return; }
   const P=`projects/${FIREBASE.projectId}/databases/(default)/documents`, base='https://firestore.googleapis.com/v1/'+P, key='?key='+encodeURIComponent(FIREBASE.apiKey);

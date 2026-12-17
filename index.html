@@ -214,6 +214,16 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .fxn{position:absolute;top:38%;color:var(--gold);font-size:20px;pointer-events:none;animation:note 2s ease-out forwards}
 @keyframes note{from{opacity:0;transform:none}20%{opacity:1}to{opacity:0;transform:translate(var(--dx),-80px) rotate(var(--r))}}
 .np{margin:0;font-size:15px}
+.mvhost{position:relative}
+.mv{position:absolute;inset:0;z-index:2;background:var(--card);border-radius:22px;padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:14px;animation:mvin .35s ease-out}
+.mv[hidden]{display:none}
+@keyframes mvin{from{opacity:0;transform:translateY(12px)}}
+.mvhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.mvhead b{font-size:20px}
+.mvbox{aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 0 0 2px var(--gold)}
+.mvbox iframe{display:block;width:100%;height:100%;border:0}
+.mvbox p{color:var(--ink);padding:16px;margin:0}
+@media(prefers-reduced-motion:reduce){.mv{animation:none}}
 button.mini{min-height:36px;padding:4px 12px;font-size:14px;margin-left:6px}
 .list span{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
 .list a{color:var(--ink);text-decoration-color:var(--gold)}
@@ -500,11 +510,16 @@ footer p{font-family:var(--serif);font-size:clamp(26px,4vw,40px);font-weight:900
         <p class="note" style="font-size:15px;margin-top:6px">來自日本群馬縣的三人抒情搖滾樂團，是我練吉他與寫程式時最常聽的音樂。最常彈唱的三首：</p>
         <div class="deck">
           <div class="tt" id="tt" aria-hidden="true"><div class="plat"></div><div class="vinyl"><div class="disc"><span></span></div></div><div class="arm"></div></div>
-          <p class="note np" id="np">點一張唱片，放上唱盤。</p>
+          <p class="note np" id="np">點一張唱片，放上唱盤就會播放官方 MV。</p>
           <div class="songs" id="songs"></div>
         </div>
       </div>
-      <div class="panel">
+      <div class="panel mvhost">
+        <div class="mv" id="mv" hidden>
+          <div class="mvhead"><b id="mvTitle">官方 MV</b><button type="button" class="ghost mini" id="mvClose">收起 MV</button></div>
+          <div class="mvbox" id="mvBox"></div>
+          <p class="note" id="mvNote">影片由 back number 官方 YouTube 頻道提供。</p>
+        </div>
         <h3>興趣</h3>
         <div class="ints" id="ints"></div>
         <p class="note">試試看：刷一段我最常練的和弦進行 C → G → Am → F（也可以按鍵盤 A S D F）</p>
@@ -950,12 +965,22 @@ function ledShow(){ if(ledBusy) return; ledBusy=true; led.classList.add('dark');
 const labs=['#e9c46a','#ff7b84','#9ad1d4'], songsEl=$('songs'), tt=$('tt');
 songsEl.innerHTML=songs.map((s,i)=>`<button type="button" class="rec" data-i="${i}" aria-pressed="false" style="--lab:${labs[i]}"><i></i><span><b>《${s[0]}》</b><small>${s[1]}</small></span><em class="num">${s[2]}</em></button>`).join('');
 let cur=-1, noteT=0;
+/* 官方影片：花束、高嶺の花子さん 為 BackNumberVEVO 官方 MV；幸せ 為 back number - Topic 官方音源 */
+const mvs=[['meZPD28Y7xE','官方 MV'],['SII-S-zCg-c','官方 MV'],['1GaoCAc2N-A','官方音源']];
+const mv=$('mv'), mvBox=$('mvBox'), noEmbed=/claude/.test(location.hostname);
+function stopRec(msg){ cur=-1; clearInterval(noteT); tt.classList.remove('on'); songsEl.querySelectorAll('.rec').forEach(x=>x.setAttribute('aria-pressed','false')); mvBox.replaceChildren(); mv.hidden=true; $('np').textContent=msg; }
+function showMv(i){ const [id,kind]=mvs[i]; $('mvTitle').textContent='《'+songs[i][0]+'》'+kind; mvBox.replaceChildren();
+  if(noEmbed){ const t=document.createElement('p'); t.innerHTML='這個預覽環境不能嵌入 YouTube，請到 <a href="https://0315huifeng.github.io/newyear-2027/" target="_blank" rel="noopener">GitHub Pages 網站</a> 或 <a target="_blank" rel="noopener">YouTube</a> 收聽。'; t.lastElementChild.href='https://www.youtube.com/watch?v='+id; mvBox.appendChild(t); }
+  else { const f=document.createElement('iframe'); f.title='back number《'+songs[i][0]+'》'+kind; f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen=true; f.referrerPolicy='strict-origin-when-cross-origin';
+    f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&playsinline=1'; mvBox.appendChild(f); }
+  mv.hidden=false; const r=mv.getBoundingClientRect(); if(r.top>innerHeight-120||r.bottom<80) mv.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}); }
+$('mvClose').addEventListener('click',()=>{ stopRec('MV 收起來了，再挑一張唱片吧。'); songsEl.querySelector('.rec')?.focus(); });
 songsEl.addEventListener('click',e=>{ const b=e.target.closest('.rec'); if(!b) return; const i=+b.dataset.i; clearInterval(noteT);
+  if(cur===i){ stopRec('唱片收起來了，再挑一張吧。'); return; }
   songsEl.querySelectorAll('.rec').forEach(x=>x.setAttribute('aria-pressed','false'));
-  if(cur===i){ cur=-1; tt.classList.remove('on'); $('np').textContent='唱片收起來了，再挑一張吧。'; return; }
   cur=i; b.setAttribute('aria-pressed','true'); tt.classList.remove('on'); void tt.offsetWidth; tt.style.setProperty('--lab',labs[i]); tt.classList.add('on');
-  $('np').textContent='唱盤上：《'+songs[i][0]+'》・用吉他和弦示意，不是原曲';
-  [0,1,2,3].forEach((c,k)=>setTimeout(()=>{ if(cur===i) play(c); },(reduce?0:1000)+k*650));
+  $('np').textContent='唱盤上：《'+songs[i][0]+'》・'+mvs[i][1]+'播放中';
+  showMv(i);
   if(reduce) return; let k=0;
   noteT=setInterval(()=>{ if(cur<0||++k>16){ clearInterval(noteT); return; } const n=document.createElement('span'); n.className='fxn'; n.textContent=Math.random()<.5?'♪':'♫';
     n.style.left=rnd(30,70)+'%'; n.style.setProperty('--dx',rnd(-50,50)+'px'); n.style.setProperty('--r',rnd(-30,30)+'deg'); tt.appendChild(n); setTimeout(()=>n.remove(),2000); },450);

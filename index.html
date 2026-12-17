@@ -289,8 +289,16 @@ textarea{min-height:110px;resize:vertical}
 .wish label{margin-top:0}
 .wrow{display:flex;gap:8px;flex-wrap:wrap}
 .wrow input{flex:1 1 180px}
-.wishsky{position:absolute;inset:0;z-index:0;pointer-events:none}
-.wstar{position:absolute;width:26px;height:26px;margin:-13px;padding:0;min-height:0;border-radius:0;background:#fff1c4;pointer-events:auto;cursor:pointer;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);animation:star 3.2s ease-in-out infinite}
+.wishsky{position:absolute;left:0;right:0;top:0;height:64%;z-index:3;pointer-events:none}
+.wtip{position:absolute;z-index:4;max-width:min(260px,70vw);padding:8px 12px;border-radius:12px;background:rgba(14,15,38,.94);border:1px solid var(--gold);color:var(--cham);font-size:15px;line-height:1.5;pointer-events:none;transform:translate(-50%,calc(-100% - 20px));animation:tipin .2s ease-out}
+.wtip[hidden]{display:none}
+.wtip small{display:block;color:var(--gold);font-size:13px;font-weight:700}
+@keyframes tipin{from{opacity:0;transform:translate(-50%,calc(-100% - 10px))}}
+.wstar.near,.wstar:focus-visible{background:#fff;transform:scale(1.6);animation:none;outline:none}
+.wstar.new{animation:newstar .9s ease-in-out 4,star 3.2s ease-in-out 3.6s infinite}
+@keyframes newstar{50%{transform:scale(2.2);background:#fff}}
+.flystar{position:fixed;z-index:66;width:30px;height:30px;margin:-15px;background:var(--gold);pointer-events:none;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);transition:transform 1.3s cubic-bezier(.5,0,.75,0),opacity 1.3s}
+.wstar{position:absolute;width:22px;height:22px;margin:-11px;transition:transform .2s,background .2s;padding:0;min-height:0;border-radius:0;background:#fff1c4;pointer-events:auto;cursor:pointer;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);animation:star 3.2s ease-in-out infinite}
 .wstar.mine{background:var(--gold)}
 .wstar.rise{animation:rise 1.6s cubic-bezier(.2,.7,.3,1),star 3.2s ease-in-out 1.6s infinite}
 @keyframes rise{from{transform:translate(var(--fx),var(--fy)) scale(.4);opacity:.4}}
@@ -388,6 +396,8 @@ footer p{font-family:var(--serif);font-size:clamp(26px,4vw,40px);font-weight:900
   <div class="y2027" aria-hidden="true">2027</div>
   <canvas id="fw" aria-label="夜空煙火，點擊可以施放煙火"></canvas>
   <div class="twinkle" aria-hidden="true"></div>
+  <div class="wishsky" id="wishsky"></div>
+  <div class="wtip" id="wtip" role="status" hidden><small id="wtipK"></small><span id="wtipT"></span></div>
   <svg class="lights" aria-hidden="true"></svg>
   <svg id="city" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" role="group" aria-label="城市夜景">
     <defs>
@@ -586,7 +596,6 @@ footer p{font-family:var(--serif);font-size:clamp(26px,4vw,40px);font-weight:900
 <section id="contact" class="band">
   <svg class="lights" aria-hidden="true"></svg>
   <div class="twinkle" aria-hidden="true"></div>
-  <div class="wishsky" id="wishsky"></div>
   <div class="wrap ct" style="position:relative">
     <div>
       <h2>聯絡</h2>
@@ -601,7 +610,7 @@ footer p{font-family:var(--serif);font-size:clamp(26px,4vw,40px);font-weight:900
       <form class="wish" id="wish">
         <label for="wishIn">許願星：寫下你的新年願望</label>
         <div class="wrow"><input id="wishIn" maxlength="40" placeholder="例如：2027 學會一首新歌"><button type="submit">送上夜空</button></div>
-        <p class="note" id="wishMsg">願望會變成上方夜空的一顆星，只存在你自己的瀏覽器裡。</p>
+        <p class="note" id="wishMsg">願望會飛到首頁的星空變成一顆星，只存在你自己的瀏覽器裡。</p>
       </form>
     </div>
     <form class="card2" id="form">
@@ -923,14 +932,14 @@ function cardText(){ const n=$('nm').value.trim()||'一位朋友', m=$('msg').va
 let flying=false;
 $('form').addEventListener('submit',e=>{ e.preventDefault(); if(flying) return;
   const done=()=>{ out.textContent=cardText(); out.style.display='block'; $('cpn').textContent='賀卡飛上夜空了，也可以複製內容傳給我。'; confetti(70); };
-  if(reduce){ addStar('一張寄給慧峯的新年賀卡',false,null); done(); return; }
+  if(reduce){ addStar('一張寄給慧峯的新年賀卡','card',false); done(); return; }
   flying=true; const f=$('form'), b=f.getBoundingClientRect();
   const m=document.createElement('div'); m.className='mail'; m.style.left=(b.left+b.width/2)+'px'; m.style.top=Math.min(innerHeight-90,Math.max(90,b.top+b.height/2))+'px';
   m.innerHTML='<svg viewBox="0 0 220 140"><rect x="2" y="2" width="216" height="136" rx="8" fill="#f6e8c8" stroke="#c9b27a" stroke-width="2"/><path d="M2 136L88 70M218 136L132 70" stroke="#c9b27a" stroke-width="2" fill="none"/><path d="M4 6L110 84L216 6" fill="#ead7a8" stroke="#c9b27a" stroke-width="2" stroke-linejoin="round"/><g class="seal"><circle cx="110" cy="84" r="22" fill="#d4a73c"/><circle cx="110" cy="84" r="17" fill="none" stroke="#fff1c4" stroke-width="1.5"/><text x="110" y="89.5" text-anchor="middle" font-size="15" font-weight="900" fill="#5a3d08" font-family="Big Shoulders Display,sans-serif">2027</text></g></svg>';
   f.classList.add('fold');
   setTimeout(()=>{ document.body.appendChild(m); chime([1568,2093],.5); },380);
   setTimeout(()=>{ m.classList.add('fly'); whoosh(); },1500);
-  setTimeout(()=>{ m.remove(); f.classList.remove('fold'); addStar('一張寄給慧峯的新年賀卡',false,null); done(); flying=false; },2550);
+  setTimeout(()=>{ m.remove(); f.classList.remove('fold'); addStar('一張寄給慧峯的新年賀卡','card',true); done(); flying=false; },2550);
 });
 $('cp').addEventListener('click',async()=>{ try{ await navigator.clipboard.writeText(cardText()); $('cpn').textContent='已複製'; }catch(e){ $('cpn').textContent='無法自動複製，請手動選取文字'; out.textContent=cardText(); out.style.display='block'; } });
 
@@ -1032,20 +1041,31 @@ const seek=$('cSeek');
 seek.addEventListener('input',()=>{ dragging=true; if(yt&&yt.getDuration){ const d=yt.getDuration(); $('cTime').textContent=fmt(d*seek.value/1000)+' / '+fmt(d); } });
 seek.addEventListener('change',()=>{ dragging=false; if(yt&&yt.seekTo) yt.seekTo(yt.getDuration()*seek.value/1000,true); });
 
-/* ---------- wish stars ---------- */
-const sky=$('wishsky'); let wishes=[];
+/* ---------- wish stars (in the homepage sky) ---------- */
+const sky=$('wishsky'), tip=$('wtip'); let wishes=[], tipFor=null;
 try{ wishes=JSON.parse(localStorage.getItem('hf-wishes')||'[]'); if(!Array.isArray(wishes)) wishes=[]; }catch(e){ wishes=[]; }
-function addStar(text,mine,from){ const st=document.createElement('button'); st.type='button'; st.className='wstar'+(mine?' mine':''); st.title=text; st.setAttribute('aria-label','願望星：'+text);
-  const x=rnd(4,96), y=rnd(4,30); st.style.left=x+'%'; st.style.top=y+'%';
-  st.addEventListener('click',()=>{ $('wishMsg').textContent='這顆星許的願：'+text; });
-  sky.appendChild(st);
-  if(from&&!reduce){ const sb=sky.getBoundingClientRect(), tx=sb.left+sb.width*x/100, ty=sb.top+sb.height*y/100; st.style.setProperty('--fx',(from.x-tx)+'px'); st.style.setProperty('--fy',(from.y-ty)+'px'); st.classList.add('rise'); }
-  while(sky.children.length>30) sky.firstChild.remove(); }
-wishes.forEach(w=>addStar(String(w),true,null));
+function showTip(st){ if(tipFor===st) return; hideTip(); tipFor=st; st.classList.add('near');
+  $('wtipK').textContent=st.dataset.k==='card'?'新年賀卡':'新年新希望'; $('wtipT').textContent=st.dataset.t;
+  const hb=home.getBoundingClientRect(), b=st.getBoundingClientRect(); let x=b.left+b.width/2-hb.left; x=Math.min(hb.width-140,Math.max(140,x));
+  tip.style.left=x+'px'; tip.style.top=(b.top+b.height/2-hb.top)+'px'; tip.hidden=false; }
+function hideTip(){ if(tipFor) tipFor.classList.remove('near'); tipFor=null; tip.hidden=true; }
+function addStar(text,kind,isNew){ const st=document.createElement('button'); st.type='button'; st.className='wstar'+(kind==='card'?'':' mine')+(isNew?' new':'');
+  st.dataset.t=text; st.dataset.k=kind; st.setAttribute('aria-label',(kind==='card'?'新年賀卡星：':'新年新希望：')+text);
+  const left=Math.random()<.5; st.style.left=(left?rnd(3,24):rnd(76,97)).toFixed(1)+'%'; st.style.top=rnd(10,88).toFixed(1)+'%';
+  st.addEventListener('focus',()=>showTip(st)); st.addEventListener('blur',hideTip); st.addEventListener('click',()=>showTip(st));
+  sky.appendChild(st); while(sky.children.length>30) sky.firstChild.remove(); return st; }
+home.addEventListener('pointermove',e=>{ let best=null, bd=70; for(const st of sky.children){ const b=st.getBoundingClientRect(), d=Math.hypot(b.left+b.width/2-e.clientX,b.top+b.height/2-e.clientY); if(d<bd){ bd=d; best=st; } }
+  if(best) showTip(best); else if(tipFor&&document.activeElement!==tipFor) hideTip(); });
+home.addEventListener('pointerleave',()=>{ if(document.activeElement!==tipFor) hideTip(); });
+wishes.forEach(w=>addStar(String(w),'wish',false));
 $('wish').addEventListener('submit',e=>{ e.preventDefault(); const inp=$('wishIn'), v=inp.value.trim(); if(!v){ $('wishMsg').textContent='先寫下一個願望吧。'; inp.focus(); return; }
-  const b=inp.getBoundingClientRect(); addStar(v,true,{x:b.left+b.width/2,y:b.top});
+  const b=inp.getBoundingClientRect();
+  if(!reduce){ const f=document.createElement('div'); f.className='flystar'; f.style.left=(b.left+b.width/2)+'px'; f.style.top=b.top+'px'; document.body.appendChild(f);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{ f.style.transform=`translateY(${-(b.top+80)}px) scale(.5) rotate(180deg)`; f.style.opacity='.3'; })); setTimeout(()=>f.remove(),1400); }
+  addStar(v,'wish',true);
   wishes.push(v); wishes=wishes.slice(-20); try{ localStorage.setItem('hf-wishes',JSON.stringify(wishes)); }catch(e){}
-  inp.value=''; $('wishMsg').textContent='願望升上夜空了：'+v; chime([1047,1319,1568,2093],1); });
+  inp.value=''; const m=$('wishMsg'); m.textContent='願望飛到首頁的星空了！滑鼠移到星星旁邊就能看到。'; const a=document.createElement('a'); a.href='#home'; a.textContent='回首頁看看'; a.style.marginLeft='6px'; m.appendChild(a);
+  chime([1047,1319,1568,2093],1); });
 
 /* ---------- Firebase 訪客人數 ---------- */
 /* 把 Firebase 專案設定的 apiKey 和 projectId 貼在下面，並在 Firestore 設好安全規則 */

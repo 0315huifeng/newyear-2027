@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>陳慧峯的跨年夜</title>
-<meta name="claude:search" content="一個以跨年夜為主題的個人介紹網站：開場有 3、2、1 大字倒數，首頁是金色點陣的全球跨年時區地圖，城市依真實時間陸續亮起，可切換城市倒數、預覽整晚跨年，夜空可點擊施放煙火、用游標揮出仙女棒火花。包含關於我、技能與興趣、新年明信片工作室、聯絡等區塊，有搖籤筒抽新年籤、放上唱盤旋轉的黑膠唱片、可貼貼紙、翻面寫信、下載圖片或短影片，還能產生拆信封分享連結的新年明信片，以及寫賀卡後折成信封飛上夜空、把新年願望變成星星的許願星。風格是香檳金與暖紅的午夜跨年派對，側邊導覽列可顯示訪客人數。">
+<meta name="claude:search" content="一個以跨年夜為主題的個人介紹網站：開場有 3、2、1 大字倒數，首頁是金色點陣的全球跨年時區地圖，城市依真實時間陸續亮起，可切換城市倒數、預覽整晚跨年，夜空可點擊施放煙火、用游標揮出仙女棒火花。包含關於我、技能與興趣、新年明信片工作室、聯絡等區塊，有甩籤筒、擲筊求新年籤詩、放上唱盤旋轉的黑膠唱片、可貼貼紙、翻面寫信、下載圖片或短影片，還能產生拆信封分享連結的新年明信片，以及寫賀卡後折成信封飛上夜空、把新年願望變成星星的許願星。風格是香檳金與暖紅的午夜跨年派對，側邊導覽列可顯示訪客人數。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Noto+Sans+TC:wght@400;700;900&family=Noto+Serif+TC:wght@700;900&family=Playfair+Display:ital,wght@1,700&family=Huninn&family=LXGW+WenKai+TC:wght@700&display=swap" rel="stylesheet">
@@ -176,26 +176,45 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .fortune button{background:var(--gold);color:#1d1606}
 @media(max-width:780px){.about{grid-template-columns:minmax(0,1fr)}}
 /* fortune draw overlay */
-.lotbox{position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:rgba(6,6,16,.82);padding:16px}
-.lotbox[hidden]{display:none}
-.lotstage{position:relative;width:min(360px,92vw);height:min(470px,86vh);display:grid;place-items:end center}
-.tube{width:170px;margin-bottom:10px;transform-origin:50% 92%;transition:opacity .4s,transform .4s}
-.tube svg{display:block;width:100%;height:auto;overflow:visible}
-.lotbox .hintx{position:absolute;top:8px;left:0;right:0;text-align:center;color:var(--cham);font-family:var(--serif);font-size:20px;font-weight:700}
-.lotbox.shake .tube{animation:shake .14s ease-in-out 8 alternate}
-@keyframes shake{from{transform:rotate(-11deg)}to{transform:rotate(11deg)}}
-#pick{transition:transform .7s cubic-bezier(.2,.8,.2,1)}
-.lotbox.pull #pick{transform:translateY(-120px)}
-.lotbox.show .tube{opacity:.22;transform:scale(.9)}
-.paper{position:absolute;left:50%;top:50%;width:min(300px,86vw);transform:translate(-50%,-30%) scale(.15) rotate(-8deg);opacity:0;transition:transform .55s cubic-bezier(.2,.9,.3,1.2),opacity .3s;background:#fbf3df;color:#2a1a10;border-radius:6px;padding:22px 22px 18px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.5);border:2px solid #b51f30;outline:6px solid #fbf3df;outline-offset:0}
+.lotbox{position:fixed;inset:0;z-index:70;display:flex;background:rgba(6,6,16,.95);padding:16px;overflow:auto;overscroll-behavior:contain}
+.lotbox[hidden],.lotdraw[hidden],.paper[hidden]{display:none}
+.lotstage{position:relative;width:min(440px,100%);margin:auto}
+.lotx{position:absolute;z-index:3;right:0;top:0;width:44px;min-height:44px;padding:0;background:rgba(27,27,58,.9);color:var(--ink);border:1px solid var(--line);font-size:18px;line-height:1}
+.lotdraw{display:grid;justify-items:center;gap:10px;text-align:center}
+.lotdraw h3{font:900 24px/1.3 var(--serif);color:var(--cham);margin:6px 48px 0}
+.lotdraw fieldset{border:0;margin:0;padding:0;min-width:0}
+.lotdraw legend{width:100%;padding:0 0 8px;font-size:15px;color:var(--mute)}
+.lotdraw .opts{justify-content:center}
+#lotSvg{display:block;width:100%;height:clamp(230px,46vh,390px);overflow:visible;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#lotSvg.grab{cursor:grabbing}
+#lotPop,.jb{opacity:0;transform-box:fill-box;transform-origin:center}
+.jl,#lotPopT{opacity:0;transition:opacity .25s}
+.jl.on,#lotPopT.on{opacity:1}
+.lotmeter{width:min(260px,70%);height:6px;border-radius:3px;background:rgba(255,248,231,.16);overflow:hidden}
+.lotmeter i{display:block;height:100%;width:0;background:var(--gold)}
+#lotMsg{margin:0;min-height:3.2em;font-size:17px;line-height:1.6;color:var(--ink)}
+#lotMsg b{color:var(--gold)}
+.lotdraw .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:46px}
+.paper{position:relative;background:#fbf3df;color:#2a1a10;border-radius:6px;padding:26px 26px 22px;box-shadow:0 20px 50px rgba(0,0,0,.5);border:2px solid #b51f30;outline:6px solid #fbf3df;margin:50px 6px 6px;animation:paperin .5s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes paperin{from{opacity:0;transform:translateY(40px) scale(.9) rotate(-3deg)}}
 .paper::before{content:"";position:absolute;inset:6px;border:1px solid #b51f30;border-radius:3px;pointer-events:none}
-.lotbox.show .paper{transform:translate(-50%,-50%) scale(1) rotate(0);opacity:1}
-.paper small{display:block;color:#8a2230;font-weight:700;font-size:14px}
-.paper .lv{display:block;font:900 clamp(52px,14vw,72px)/1.1 var(--serif);color:#b51f30;margin:6px 0 4px}
-.paper p{font-family:var(--serif);font-size:19px;font-weight:700;line-height:1.6;margin:0 0 16px}
-.paper .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;position:relative}
+.paper>*{position:relative}
+.ptop{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ptop small{display:block;color:#8a2230;font-weight:700;font-size:14px}
+.ptop h3{font:900 21px/1.45 var(--serif);margin:2px 0 0;color:#2a1a10}
+.ptop h3:focus{outline:none}
+.paper .lv{flex:none;font:900 26px/1 var(--serif);color:#b51f30;border:3px solid #b51f30;border-radius:6px;padding:9px 8px;writing-mode:vertical-rl;letter-spacing:.12em;transform:rotate(4deg)}
+.poem{writing-mode:vertical-rl;margin:18px auto 14px;height:9.6em;font:700 clamp(20px,5.6vw,24px)/2 "LXGW WenKai TC","Noto Serif TC",serif;letter-spacing:.34em}
+.poem p{margin:0}
+.paper dl{margin:0}
+.paper dt{font:900 16px/1.5 var(--serif);color:#a01a2a;border-top:1px solid rgba(42,26,16,.2);padding-top:10px;margin-top:10px}
+.paper dd{margin:2px 0 0;font-size:16px;line-height:1.7}
+.paper .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.paper .row button{padding:8px 18px}
 .paper button.ghost{color:#2a1a10;border-color:#2a1a10}
-@media(prefers-reduced-motion:reduce){.lotbox.shake .tube{animation:none}#pick,.paper,.tube{transition:none}}
+.paper button:focus-visible{outline-color:#b51f30}
+#lotCopied{margin:8px 0 0;font-size:14px;color:#5d4636;min-height:1.5em}
+@media(prefers-reduced-motion:reduce){.paper{animation:none}.jl,#lotPopT{transition:none}}
 
 /* skills */
 #skills{background:#0f0e26}
@@ -523,42 +542,47 @@ footer p{font-family:var(--serif);font-size:clamp(26px,4vw,40px);font-weight:900
       <div class="fortune">
         <div class="slip">
           <small>2027 新年籤</small>
-          <p id="lot">按一下，抽出你的新年運勢</p>
+          <p id="lot">甩籤筒、擲筊，求一支你的新年籤</p>
         </div>
         <button id="draw" type="button">抽一支</button>
       </div>
       <div class="lotbox" id="lotbox" hidden role="dialog" aria-modal="true" aria-labelledby="lotHead">
         <div class="lotstage">
-          <p class="hintx" id="lotHead">誠心默念新年願望……</p>
-          <div class="tube">
-            <svg viewBox="0 0 160 250" aria-hidden="true">
-              <defs><linearGradient id="tubeG" x1="0" x2="1"><stop offset="0" stop-color="#7a101e"/><stop offset=".45" stop-color="#d7263d"/><stop offset=".6" stop-color="#e5404f"/><stop offset="1" stop-color="#7a101e"/></linearGradient></defs>
-              <ellipse cx="80" cy="96" rx="52" ry="12" fill="#2a070d"/>
-              <g fill="#e8cf9a" stroke="#a9813f" stroke-width="1">
-                <rect x="40" y="36" width="6" height="80" rx="2" transform="rotate(-12 43 116)"/>
-                <rect x="54" y="22" width="6" height="94" rx="2" transform="rotate(-6 57 116)"/>
-                <rect x="66" y="30" width="6" height="86" rx="2" transform="rotate(-2 69 116)"/>
-                <rect x="88" y="26" width="6" height="90" rx="2" transform="rotate(3 91 116)"/>
-                <rect x="100" y="18" width="6" height="98" rx="2" transform="rotate(7 103 116)"/>
-                <rect x="112" y="34" width="6" height="82" rx="2" transform="rotate(12 115 116)"/>
-              </g>
-              <g id="pick">
-                <rect x="76" y="8" width="8" height="140" rx="2" fill="#f6e8c8" stroke="#a9813f"/>
-                <rect x="76" y="8" width="8" height="20" rx="2" fill="#e63946"/>
-              </g>
-              <path d="M28 96A52 12 0 0 0 132 96V226A52 12 0 0 1 28 226Z" fill="url(#tubeG)"/>
-              <path d="M28 96A52 12 0 0 0 132 96" fill="none" stroke="#e9c46a" stroke-width="3"/>
-              <path d="M28 120A52 12 0 0 0 132 120M28 204A52 12 0 0 0 132 204" fill="none" stroke="#e9c46a" stroke-width="4"/>
-              <path d="M36 106v110" stroke="#fff" stroke-opacity=".22" stroke-width="5" stroke-linecap="round"/>
-              <circle cx="80" cy="162" r="24" fill="#fbf3df" stroke="#e9c46a" stroke-width="3"/>
-              <text x="80" y="171" text-anchor="middle" font-size="26" font-weight="900" fill="#8f1424" font-family="Noto Serif TC, serif">籤</text>
+          <button type="button" class="lotx" id="lotX" aria-label="關閉">✕</button>
+          <div class="lotdraw" id="lotDraw">
+            <h3 id="lotHead">誠心求一支新年籤</h3>
+            <fieldset id="lotCat"><legend>你想求什麼？</legend><div class="opts"><label><input type="radio" name="lotcat" value="study" checked><span>學業</span></label><label><input type="radio" name="lotcat" value="love"><span>感情</span></label><label><input type="radio" name="lotcat" value="music"><span>音樂</span></label><label><input type="radio" name="lotcat" value="cook"><span>料理</span></label><label><input type="radio" name="lotcat" value="game"><span>遊戲</span></label></div></fieldset>
+            <svg id="lotSvg" viewBox="0 0 320 430" role="img" aria-label="籤筒，按住左右甩可以抽籤">
+              <defs>
+                <linearGradient id="tubeG" x1="0" x2="1"><stop offset="0" stop-color="#7a101e"/><stop offset=".45" stop-color="#d7263d"/><stop offset=".6" stop-color="#e5404f"/><stop offset="1" stop-color="#7a101e"/></linearGradient>
+                <linearGradient id="bamG" x1="0" x2="1"><stop offset="0" stop-color="#cfa65e"/><stop offset=".45" stop-color="#f6e2b0"/><stop offset="1" stop-color="#d8b26c"/></linearGradient>
+              </defs>
+              <ellipse cx="160" cy="382" rx="92" ry="10" fill="rgba(0,0,0,.4)"/>
+              <g id="lotTube"><g transform="translate(60 84) scale(1.25)">
+                <ellipse cx="80" cy="96" rx="52" ry="12" fill="#2a070d"/>
+                <g class="lst"><g transform="rotate(-12 44 130)"><rect x="41" y="44" width="6" height="150" rx="2" fill="url(#bamG)" stroke="#a9813f" stroke-width=".8"/><path d="M43 62v100M45 68v90" stroke="#b98d48" stroke-width=".5" opacity=".7"/><rect x="41" y="44" width="6" height="13" rx="2" fill="#e63946"/></g></g><g class="lst"><g transform="rotate(-10 50 130)"><rect x="47" y="30" width="6" height="150" rx="2" fill="url(#bamG)" stroke="#a9813f" stroke-width=".8"/><path d="M49 48v100M51 54v90" stroke="#b98d48" stroke-width=".5" opacity=".7"/><rect x="47" y="30" width="6" height="13" rx="2" fill="#e63946"/></g></g><g class="lst"><g transform="rotate(-8 56 130)"><rect x="53" y="38" width="6" height="150" rx="2" fill="url(#bamG)" stroke="#a9813f" stroke-width=".8"/><path d="M55 56v100M57 62v90" stroke="#b98d48" stroke-width=".5" opacity=".7"/><rect x="53" y="38" width="6" height="13" rx="2" fill="#e63946"/></g></g><g class="lst"><g transform="rotate(-6 62 130)"><rect x="59" y="22" width="6" height="150" rx="2" fill="url(#bamG)" stroke="#a9813f" stroke-width=".8"/><path d="M61 40v100M63 46v90" stroke="#b98d48" stroke-width=".5" opacity=".7"/><rect x="59" y="22" width="6" height="13" rx="2" fill="#e63946"/></g></g><g class="lst"><g transform="rotate(-4 68 130)"><rect x="65" y="34" width="6" height="150" rx="2" fill="url(#bamG)" stroke="#a9813f" stroke-width=".8"/><path d="M67 52v100M69 58v90" stroke="#b98d48" stroke-width=".5" opacity=".7"/><rect x="65" y="34" width="6" height="13" rx="2" fill="#e63946"/></g></g><g class="lst"><g transform="rotate(-2 74 130)"><rect x="71" y="18" width="6" height="150" rx="2" fill="url(#bamG)" stroke="#a9813f" stroke-width=".8"/><path d="M73 36v100M75 42v90" stroke="#b98d48" stroke-width=".5" opacity=".7"/><rect x="71" y="18" width="6" height="13" rx="2" fill="#e63946"/></g></g><g class="lst"><g transform="rotate(0 80 130)"><rect x="77" y="28" width="6" height="150" rx="2" fill="url(#bamG)" stroke="#a9813f" stroke-width=".8"/><path d="M79 46v100M81 52v90" stroke="#b98d48" stroke-width=".5" opacity=".7"/><rect x="77" y="28" width="6" height="13" rx="2" fill="#e63946"/></g></g><g class="lst"><g transform="rotate(2 86 130)"><rect x="83" y="16" width="6" height="150" rx="2" fill="url(#bamG)" stroke="#a9813f" stroke-width=".8"/><path d="M85 34v100M87 40v90" stroke="#b98d48" stroke-width=".5" opacity=".7"/><rect x="83" y="16" width="6" height="13" rx="2" fill="#e63946"/></g></g><g class="lst"><g transform="rotate(4 92 130)"><rect x="89" y="36" width="6" height="150" rx="2" fill="url(#bamG)" stroke="#a9813f" stroke-width=".8"/><path d="M91 54v100M93 60v90" stroke="#b98d48" stroke-width=".5" opacity=".7"/><rect x="89" y="36" width="6" height="13" rx="2" fill="#e63946"/></g></g><g class="lst"><g transform="rotate(6 98 130)"><rect x="95" y="24" width="6" height="150" rx="2" fill="url(#bamG)" stroke="#a9813f" stroke-width=".8"/><path d="M97 42v100M99 48v90" stroke="#b98d48" stroke-width=".5" opacity=".7"/><rect x="95" y="24" width="6" height="13" rx="2" fill="#e63946"/></g></g><g class="lst"><g transform="rotate(8 104 130)"><rect x="101" y="40" width="6" height="150" rx="2" fill="url(#bamG)" stroke="#a9813f" stroke-width=".8"/><path d="M103 58v100M105 64v90" stroke="#b98d48" stroke-width=".5" opacity=".7"/><rect x="101" y="40" width="6" height="13" rx="2" fill="#e63946"/></g></g><g class="lst"><g transform="rotate(10 110 130)"><rect x="107" y="28" width="6" height="150" rx="2" fill="url(#bamG)" stroke="#a9813f" stroke-width=".8"/><path d="M109 46v100M111 52v90" stroke="#b98d48" stroke-width=".5" opacity=".7"/><rect x="107" y="28" width="6" height="13" rx="2" fill="#e63946"/></g></g><g class="lst"><g transform="rotate(12 116 130)"><rect x="113" y="42" width="6" height="150" rx="2" fill="url(#bamG)" stroke="#a9813f" stroke-width=".8"/><path d="M115 60v100M117 66v90" stroke="#b98d48" stroke-width=".5" opacity=".7"/><rect x="113" y="42" width="6" height="13" rx="2" fill="#e63946"/></g></g>
+                <path d="M28 96A52 12 0 0 0 132 96V226A52 12 0 0 1 28 226Z" fill="url(#tubeG)"/>
+                <path d="M28 96A52 12 0 0 0 132 96" fill="none" stroke="#e9c46a" stroke-width="3"/>
+                <path d="M28 120A52 12 0 0 0 132 120M28 204A52 12 0 0 0 132 204" fill="none" stroke="#e9c46a" stroke-width="4"/>
+                <path d="M36 106v110" stroke="#fff" stroke-opacity=".22" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="80" cy="168" r="24" fill="#fbf3df" stroke="#e9c46a" stroke-width="3"/>
+                <text x="80" y="177" text-anchor="middle" font-size="26" font-weight="900" fill="#8f1424" font-family="Noto Serif TC, serif">籤</text>
+              </g></g>
+              <g transform="translate(46 344)"><g class="jb"></g><text class="jl" y="36" text-anchor="middle" font-size="14" font-weight="700" fill="#fff8e7"></text></g>
+              <g transform="translate(274 344)"><g class="jb"></g><text class="jl" y="36" text-anchor="middle" font-size="14" font-weight="700" fill="#fff8e7"></text></g>
+              <g id="lotPop"><rect x="150" y="60" width="20" height="190" rx="4" fill="#f6e2b0" stroke="#a9813f" stroke-width="1.5"/><rect x="150" y="60" width="20" height="26" rx="4" fill="#e63946"/></g>
+              <text id="lotPopT" x="150" y="406" text-anchor="middle" font-size="16" font-weight="900" fill="#7a101e" font-family="Noto Serif TC, serif"></text>
             </svg>
+            <div class="lotmeter" aria-hidden="true"><i id="lotMeter"></i></div>
+            <p id="lotMsg" aria-live="polite"></p>
+            <div class="row" id="lotActs"></div>
           </div>
-          <div class="paper" id="paper">
-            <small id="lotNo">2027 新年籤・第一籤</small>
-            <b class="lv" id="lotLv">大吉</b>
-            <p id="lotTxt">寫的程式一次就編譯成功</p>
-            <div class="row"><button type="button" class="ghost" id="lotAgain">再抽一次</button><button type="button" id="lotOk">收下好運</button></div>
+          <div class="paper" id="paper" hidden>
+            <div class="ptop"><div><small id="lotNo"></small><h3 id="lotTxt" tabindex="-1"></h3></div><b class="lv" id="lotLv"></b></div>
+            <div class="poem" id="lotPoem"></div>
+            <dl><dt>解曰</dt><dd id="lotMean"></dd><dt id="lotCatT"></dt><dd id="lotCatD"></dd><dt>這個月的小任務</dt><dd id="lotTask"></dd></dl>
+            <div class="row"><button type="button" id="lotOk">收下好運</button><button type="button" class="ghost" id="lotCopy">複製籤文</button><button type="button" class="ghost" id="lotAgain">再抽一支</button></div>
+            <p id="lotCopied" role="status"></p>
           </div>
         </div>
       </div>
@@ -838,40 +862,116 @@ function loop(t){
 requestAnimationFrame(loop);
 fw.addEventListener('pointerdown',e=>{ const b=fw.getBoundingClientRect(); const x=e.clientX-b.left,y=e.clientY-b.top; rockets.push({x,y:H,ty:y,vy:-(H-y)/32,h:hues[Math.floor(Math.random()*hues.length)]}); });
 setTimeout(()=>{size();launch(W*.3,H*.25);launch(W*.7,H*.2);},300);
-/* ---------- fortune ---------- */
-const lots=['大吉：寫的程式一次就編譯成功','中吉：F 和弦終於按得乾乾淨淨','大吉：專題進度超前，教授點頭','小吉：bug 會變少，但不會消失','吉：排位遇到神隊友，一路連勝','大吉：把一件麻煩事變成一鍵完成','中吉：back number 新歌陪你過冬','吉：下廚第一次就成功，不用叫外送'];
-let li=-1, lotTimers=[];
-const lotbox=document.getElementById('lotbox'), drawBtn=document.getElementById('draw');
-const cnNum=['一','二','三','四','五','六','七','八'];
-function rattle(){
-  try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)(); ac.resume();
-    for(let k=0;k<8;k++){ const t=ac.currentTime+k*.14, o=ac.createOscillator(), gn=ac.createGain(); o.type='triangle'; o.frequency.value=rnd(700,1100); gn.gain.setValueAtTime(.0001,t); gn.gain.exponentialRampToValueAtTime(.12,t+.004); gn.gain.exponentialRampToValueAtTime(.0001,t+.06); o.connect(gn).connect(ac.destination); o.start(t); o.stop(t+.08); }
-  }catch(e){}
-}
-function drawLot(){
-  lotTimers.forEach(clearTimeout); lotTimers=[];
-  let n; do{n=Math.floor(Math.random()*lots.length);}while(n===li); li=n;
-  const [lv,txt]=lots[n].split('：');
-  document.getElementById('lotNo').textContent='2027 新年籤・第'+cnNum[n]+'籤';
-  document.getElementById('lotLv').textContent=lv;
-  document.getElementById('lotTxt').textContent=txt;
-  document.getElementById('lotHead').textContent='誠心默念新年願望……';
-  lotbox.className='lotbox'; lotbox.hidden=false; void lotbox.offsetWidth;
-  if(reduce){ lotbox.classList.add('pull','show'); document.getElementById('lotHead').textContent=''; document.getElementById('lotOk').focus(); return; }
-  lotbox.classList.add('shake'); rattle();
-  lotTimers.push(setTimeout(()=>{ lotbox.classList.remove('shake'); lotbox.classList.add('pull'); document.getElementById('lotHead').textContent='抽出一支籤！'; },1250));
-  lotTimers.push(setTimeout(()=>{ lotbox.classList.add('show'); document.getElementById('lotHead').textContent=''; document.getElementById('lotOk').focus(); },2150));
-}
-function closeLot(keep){
-  lotTimers.forEach(clearTimeout); lotTimers=[];
-  if(keep && li>=0) document.getElementById('lot').textContent=lots[li];
-  lotbox.hidden=true; lotbox.className='lotbox'; drawBtn.focus();
-}
-drawBtn.addEventListener('click',drawLot);
-document.getElementById('lotAgain').addEventListener('click',drawLot);
-document.getElementById('lotOk').addEventListener('click',()=>{ closeLot(true); confetti(50); });
-lotbox.addEventListener('click',e=>{ if(e.target===lotbox) closeLot(lotbox.classList.contains('show')); });
-document.addEventListener('keydown',e=>{ if(e.key==='Escape' && !lotbox.hidden) closeLot(lotbox.classList.contains('show')); });
+/* ---------- fortune：甩籤筒、擲筊、籤紙 ---------- */
+(()=>{
+const q=id=>document.getElementById(id);
+/* 每支籤：等級、標題、四句籤詩、解曰、這個月的小任務 */
+const LOTS=[
+  ['大吉','寫的程式一次就編譯成功',['一鍵輕敲萬事成','滿屏綠字報天晴','莫忘當年除錯夜','步步都算好前程'],'之前累積的功夫開始見效，今年動手做的事，容易一次到位。','把一個做到一半的小作品完成，放到網路上給別人看。'],
+  ['中吉','F 和弦終於按得乾乾淨淨',['指尖初按總生疏','弦上微聲有若無','日日輕彈三五遍','春來自有好音符'],'卡住的地方不是沒天分，只是還差一點重複練習。','挑一個最不順的動作，每天練 10 分鐘，連續 14 天。'],
+  ['大吉','專題進度超前，教授點頭',['同窗並肩過長橋','圖紙初成興更高','早起三分風自順','師長頷首樂陶陶'],'貴人運好，願意早點開口討論，事情會比想像中順。','把手上最大的任務拆成三步，這週先交出第一步。'],
+  ['小吉','bug 會變少，但不會消失',['舊蟲才去又新蟲','燈下尋蹤興味濃','記下今朝跌倒處','明年過此自從容'],'小麻煩不斷，但每一個都解得開。留下紀錄，下次就快了。','開一份「踩坑筆記」，這個月記下 5 個解法。'],
+  ['吉','排位遇到神隊友，一路連勝',['五人同路勝孤身','一語相扶抵萬金','莫為一場輸贏氣','來年仍是並肩人'],'今年的好運來自身邊的人，一起做會比單打獨鬥走得更遠。','主動稱讚一位隊友或同學，再約一件可以一起完成的事。'],
+  ['大吉','把一件麻煩事變成一鍵完成',['繁事纏身莫皺眉','巧思一動解重圍','一鍵省來多少日','閒時正好看花飛'],'你的點子會真的派上用場。先解決自己的麻煩，就能幫到別人。','找一件每週都重複做的事，用小工具或範本省下時間。'],
+  ['中吉','back number 新歌陪你過冬',['窗外初寒夜色長','耳邊一曲暖心房','此情不必人人懂','自有歌聲到遠方'],'上半年比較安靜，適合沉澱。你喜歡的東西，會帶你認識合拍的人。','做一份「2027 開年歌單」，分享給一個朋友。'],
+  ['吉','下廚第一次就成功，不用叫外送',['小火慢熬不用催','鍋邊香氣繞三回','一湯一飯親手做','笑語滿桌故人來'],'把生活照顧好，其他事也會跟著順。今年慢慢來，反而比較快。','學一道新料理，煮給家人或朋友吃。'],
+  ['大吉','三羊開泰，好運接著來',['三羊踏雪報春來','門外梅花次第開','且把舊年心事放','新程萬里好風催'],'羊年開局有好兆頭。放下去年的遺憾，新的機會才進得來。','寫下三件想放下的事，再寫下三件想開始的事。'],
+  ['吉','聽懂了日文歌詞，也聽懂了心意',['異鄉文字隔山川','日讀一行意漸連','待到櫻花開滿路','相逢一笑不須言'],'新的語言會替你打開一扇門，每天多懂一點點就好。','挑一首喜歡的日文歌，弄懂其中一段每個單字的意思。'],
+  ['中吉','跨年蕎麥麵，吃得長長久久',['除夕燈前麵一盤','長長細細寄平安','莫嫌歲月行來慢','熱湯在手不知寒'],'日子平淡但踏實，把作息和三餐照顧好，好運會慢慢累積。','選一週，每天好好吃一頓熱的早餐。'],
+  ['小吉','練琴、寫程式、睡覺，先選兩個',['兩手難提三擔柴','先擇一處把花栽','夜深莫與時光鬥','明日清風自會來'],'想做的事太多會分散力氣，先選最重要的那一件。','列出手上所有事，劃掉一件不急的，把時間還給自己。']
+];
+const NUM=['一','二','三','四','五','六','七','八','九','十','十一','十二'];
+const CAT={study:'學業',love:'感情',music:'音樂',cook:'料理',game:'遊戲'};
+const READ={
+  大吉:{study:'考試和報告都順，想挑戰的硬課可以放心選。',love:'主動一點就有回應，有伴的人感情更穩。',music:'會遇到一首很適合你的歌，可以錄下來或上台試試。',cook:'手感正好，新菜色一次就上手，適合請客。',game:'手感火熱，隊友也給力，贏了記得見好就收。'},
+  吉:{study:'每天固定複習一點，比考前熬夜有用。',love:'緣分藏在日常裡，多聊聊彼此喜歡的事。',music:'找朋友一起練，比自己悶著頭練更快。',cook:'照著食譜走就很好吃，調味先少後多。',game:'找固定隊友一起玩，勝率和心情都會變好。'},
+  中吉:{study:'開學時會手忙腳亂，把筆記整理好就漸漸上軌道。',love:'不用急著要答案，先當好聊得來的朋友。',music:'先把速度放慢，彈乾淨了再加快。',cook:'可能失敗一兩次，第三次就是拿手菜。',game:'有輸有贏，換個角色或位置會有新發現。'},
+  小吉:{study:'有一科要多花點力氣，先補基礎再刷題。',love:'先別猜對方的心思，給彼此一點空間。',music:'進度慢沒關係，今天比昨天多一小節就好。',cook:'簡單的菜最安全，記得看好爐火。',game:'連輸兩場就先休息，明天再戰。'}
+};
+const box=q('lotbox'), draw=q('lotDraw'), paper=q('paper'), svg=q('lotSvg'), tube=q('lotTube'), pop=q('lotPop'), popT=q('lotPopT'), opener=q('draw');
+const sticks=[...tube.querySelectorAll('.lst')], blocks=[...svg.querySelectorAll('.jb')], labels=[...svg.querySelectorAll('.jl')];
+const D=ms=>reduce?1:ms, wait=ms=>new Promise(r=>setTimeout(r,ms));
+const NEED=1200;
+let phase='closed', n=-1, sess=0, energy=0, drag=null, auto=false, ang=0, vel=0, raf=0, lastClack=0;
+
+/* 竹籤互相碰撞的短促聲 */
+function clack(f,vol,len){ try{ const a=audio(), m=Math.floor(a.sampleRate*(len||.04)), b=a.createBuffer(1,m,a.sampleRate), d=b.getChannelData(0); for(let i=0;i<m;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/m,3);
+  const src=a.createBufferSource(), bp=a.createBiquadFilter(), g=a.createGain(); src.buffer=b; bp.type='bandpass'; bp.frequency.value=f; bp.Q.value=4; g.gain.value=vol; src.connect(bp).connect(g).connect(a.destination); src.start(); }catch(e){} }
+const shakeSound=()=>{ const t=performance.now(); if(t-lastClack<60) return; lastClack=t; clack(rnd(1600,2900),.35); };
+
+function say(parts){ const m=q('lotMsg'); m.textContent=''; parts.forEach((t,i)=>{ if(i%2){ const b=document.createElement('b'); b.textContent=t; m.append(b); } else m.append(t); }); }
+function acts(list,focus){ const r=q('lotActs'); r.textContent=''; list.forEach(([a,t,ghost])=>{ const b=document.createElement('button'); b.type='button'; b.dataset.a=a; b.textContent=t; if(ghost) b.className='ghost'; r.append(b); }); if(focus&&r.firstChild) r.firstChild.focus({preventScroll:true}); }
+const meter=()=>{ q('lotMeter').style.width=Math.min(100,energy/NEED*100)+'%'; };
+
+/* 籤筒擺動 */
+function frame(){ if(auto) vel+=Math.sin(performance.now()/58)*5;
+  vel+=-ang*.16; vel*=.8; ang=Math.max(-24,Math.min(24,ang+vel)); tube.setAttribute('transform',`rotate(${ang.toFixed(2)} 160 372)`);
+  const j=Math.min(14,Math.abs(vel)*2.2); sticks.forEach(s=>s.setAttribute('transform',`translate(0 ${(-Math.random()*j).toFixed(1)})`));
+  if(drag||auto||Math.abs(ang)>.1||Math.abs(vel)>.1) raf=requestAnimationFrame(frame);
+  else { raf=0; ang=vel=0; tube.removeAttribute('transform'); sticks.forEach(s=>s.removeAttribute('transform')); } }
+const kick=()=>{ if(!raf) raf=requestAnimationFrame(frame); };
+svg.addEventListener('pointerdown',e=>{ if(phase!=='idle') return; drag={x:e.clientX,y:e.clientY}; svg.classList.add('grab'); try{ svg.setPointerCapture(e.pointerId); }catch(err){} say(['左右甩一甩⋯⋯']); if(!reduce) kick(); e.preventDefault(); });
+svg.addEventListener('pointermove',e=>{ if(!drag||phase!=='idle') return; const dx=e.clientX-drag.x, dy=e.clientY-drag.y; drag={x:e.clientX,y:e.clientY}; energy+=Math.abs(dx)+Math.abs(dy)*.3; vel+=Math.max(-9,Math.min(9,dx*.35)); if(Math.abs(dx)>2) shakeSound(); meter(); if(energy>=NEED){ drop(); popStick(); } });
+function drop(){ drag=null; svg.classList.remove('grab'); }
+const release=()=>{ if(!drag) return; drop(); if(phase==='idle') say(energy>200?['再甩幾下，籤快出來了！']:['按住籤筒','左右甩','，或按「幫我搖」。']); };
+svg.addEventListener('pointerup',release); svg.addEventListener('pointercancel',release);
+async function autoShake(){ if(phase!=='idle') return; const my=sess; phase='shaking'; acts([]); say(['搖啊搖⋯⋯']);
+  if(!reduce){ auto=true; kick(); for(let i=0;i<14;i++){ shakeSound(); energy=Math.max(energy,NEED*(i+1)/14); meter(); await wait(90); if(my!==sess) return; } auto=false; }
+  phase='idle'; popStick(); }
+
+/* 籤跳出來，翻一圈落地 */
+const LAND='translate(0px,245px) rotate(450deg)';
+async function popStick(){ if(phase!=='idle') return; const my=sess; phase='popping'; energy=NEED; meter(); acts([]); say(['有一支籤跳出來了！']);
+  let k; do{ k=Math.floor(Math.random()*LOTS.length); }while(k===n); n=k;
+  clack(2600,.5,.06);
+  pop.getAnimations().forEach(a=>a.cancel());
+  pop.animate([{transform:'translate(0px,60px) rotate(0deg)',opacity:0},{transform:'translate(0px,-45px) rotate(8deg)',opacity:1,offset:.3,easing:'ease-in-out'},{transform:'translate(-26px,-20px) rotate(190deg)',opacity:1,offset:.55,easing:'ease-in'},{transform:'translate(0px,245px) rotate(444deg)',opacity:1,offset:.85,easing:'ease-out'},{transform:'translate(0px,234px) rotate(455deg)',opacity:1,offset:.93},{transform:LAND,opacity:1}],{duration:D(1000),fill:'forwards'});
+  await wait(D(1000)); if(my!==sess) return; clack(800,.6,.07); popT.textContent='第'+NUM[n]+'籤'; popT.classList.add('on');
+  phase='popped'; say(['抽到','第'+NUM[n]+'籤','，擲筊問問看，是不是這一支？']); acts([['throw','擲筊'],['skip','跳過擲筊',1]],true); }
+
+/* 擲筊：一平一凸是聖筊，兩平是笑筊，兩凸是陰筊 */
+const SHAPE='M-32 12C-30-22 30-22 32 12C16 0-16 0-32 12Z';
+const FACE={flat:`<path d="${SHAPE}" fill="#f0a08c" stroke="#7a101e" stroke-width="2"/><path d="M-22 3C-10-7 10-7 22 3" fill="none" stroke="#c9604f" stroke-width="1.5"/>`,
+  round:`<path d="${SHAPE}" fill="#b51f30" stroke="#5a0c17" stroke-width="2"/><path d="M-19-5C-8-13 8-13 19-5" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>`};
+function clearBlocks(){ blocks.forEach(b=>b.getAnimations().forEach(a=>a.cancel())); labels.forEach(l=>l.classList.remove('on')); }
+async function throwBlocks(){ if(phase!=='popped') return; const my=sess; phase='throwing'; acts([]); say(['擲筊中⋯⋯']); clearBlocks();
+  const flat=blocks.map(()=>Math.random()<.5);
+  blocks.forEach((b,i)=>{ const dir=i?-1:1, tilt=Math.round(rnd(-20,20)); b.innerHTML=FACE[flat[i]?'flat':'round']; labels[i].textContent=flat[i]?'平面':'凸面';
+    b.animate([{transform:`translate(${dir*100}px,60px) rotate(0deg)`,opacity:0,easing:'ease-out'},{transform:`translate(${dir*52}px,-230px) rotate(${dir*380}deg)`,opacity:1,offset:.45,easing:'ease-in'},{transform:`translate(0px,0px) rotate(${dir*700+tilt}deg)`,opacity:1,offset:.82,easing:'ease-out'},{transform:`translate(0px,-12px) rotate(${dir*712+tilt}deg)`,opacity:1,offset:.91,easing:'ease-in'},{transform:`translate(0px,0px) rotate(${dir*720+tilt}deg)`,opacity:1}],{duration:D(1000+i*110),fill:'forwards'}); });
+  await wait(D(850)); if(my!==sess) return; clack(950,.6,.07); await wait(D(110)); if(my!==sess) return; clack(1150,.6,.07);
+  await wait(D(200)); if(my!==sess) return; labels.forEach(l=>l.classList.add('on'));
+  if(flat[0]!==flat[1]){ phase='holy'; say(['','聖筊','！一平一凸，就是這一支。']); chime([784,1046.5,1318.5],.5); await wait(1300); if(my!==sess) return; reveal(); }
+  else if(flat[0]){ phase='popped'; say(['','笑筊','，兩個都是平面。神明笑了笑，再擲一次吧。']); acts([['throw','再擲一次'],['skip','跳過擲筊',1]],true); }
+  else { phase='back'; say(['','陰筊','，兩個都是凸面。不是這一支，放回去重搖。']); await wait(1900); if(my!==sess) return; popT.classList.remove('on');
+    pop.animate([{transform:LAND,opacity:1},{transform:'translate(0px,60px) rotate(0deg)',opacity:0}],{duration:D(600),fill:'forwards'}); await wait(D(620)); if(my!==sess) return; ready(true); } }
+
+/* 籤紙 */
+const cat=()=>box.querySelector('input[name="lotcat"]:checked').value;
+function reveal(){ const [lv,title,poem,mean,task]=LOTS[n], c=cat(); phase='reveal';
+  q('lotNo').textContent=ny+' 新年籤・第'+NUM[n]+'籤'; q('lotTxt').textContent=title; q('lotLv').textContent=lv;
+  q('lotPoem').replaceChildren(...poem.map(t=>{ const e=document.createElement('p'); e.textContent=t; return e; }));
+  q('lotMean').textContent=mean; q('lotCatT').textContent='求'+CAT[c]; q('lotCatD').textContent=READ[lv][c]; q('lotTask').textContent=task; q('lotCopied').textContent='';
+  box.setAttribute('aria-labelledby','lotTxt'); draw.hidden=true; paper.hidden=false; box.scrollTop=0; q('lotTxt').focus({preventScroll:true}); chime([1046.5,1318.5],.4); }
+async function copyLot(){ const [lv,title,p,mean,task]=LOTS[n], c=cat();
+  const text=[`【${ny} 新年籤】第${NUM[n]}籤・${lv}`,title,'',`${p[0]}，${p[1]}。`,`${p[2]}，${p[3]}。`,'',`解曰：${mean}`,`求${CAT[c]}：${READ[lv][c]}`,`這個月的小任務：${task}`,'','你也來求一支：'+location.origin+location.pathname+'#about'].join('\n');
+  try{ await navigator.clipboard.writeText(text); q('lotCopied').textContent='已複製，可以貼給朋友了！'; }
+  catch(e){ const r=document.createRange(); r.setStart(q('lotNo'),0); r.setEndAfter(q('lotTask')); const sl=getSelection(); sl.removeAllRanges(); sl.addRange(r); q('lotCopied').textContent='瀏覽器不允許自動複製，已幫你選取籤文，請手動複製。'; } }
+
+/* 開始、重來、關閉 */
+function ready(focus){ getSelection().removeAllRanges(); phase='idle'; energy=0; auto=false; drop(); meter(); clearBlocks(); pop.getAnimations().forEach(a=>a.cancel()); popT.classList.remove('on');
+  box.setAttribute('aria-labelledby','lotHead'); paper.hidden=true; draw.hidden=false; say(['按住籤筒','左右甩','，或按「幫我搖」。']); acts([['shake','幫我搖']],focus); }
+function open(){ sess++; box.hidden=false; document.body.style.overflow='hidden'; ready(true); box.scrollTop=0; }
+function close(){ const got=phase==='reveal'; sess++; getSelection().removeAllRanges(); auto=false; drop(); if(got) q('lot').textContent=LOTS[n][0]+'：'+LOTS[n][1]; phase='closed'; box.hidden=true; document.body.style.overflow=''; opener.focus({preventScroll:true}); }
+opener.addEventListener('click',open);
+q('lotX').addEventListener('click',close);
+q('lotOk').addEventListener('click',()=>{ close(); confetti(50); });
+q('lotAgain').addEventListener('click',()=>{ sess++; ready(true); box.scrollTop=0; });
+q('lotCopy').addEventListener('click',copyLot);
+q('lotActs').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; const a=b.dataset.a; if(a==='shake') autoShake(); else if(a==='throw') throwBlocks(); else if(a==='skip'&&phase==='popped') reveal(); });
+let downOn=null; box.addEventListener('pointerdown',e=>{ downOn=e.target; }); box.addEventListener('click',e=>{ if(e.target===box&&downOn===box) close(); });
+document.addEventListener('keydown',e=>{ if(box.hidden) return; if(e.key==='Escape'){ close(); return; }
+  if(e.key==='Tab'){ const f=[...box.querySelectorAll('button,input:checked')].filter(x=>x.getClientRects().length), a=f[0], z=f[f.length-1], cur=document.activeElement; if(e.shiftKey&&(cur===a||!f.includes(cur))){ e.preventDefault(); z.focus(); } else if(!e.shiftKey&&cur===z){ e.preventDefault(); a.focus(); } } });
+})();
 
 /* ---------- skills ---------- */
 const skills=[['Python',1],['Unity',1],['邊緣 AI 推論',1],['Firebase / Firestore',0],['HTML / CSS / JavaScript',0],['演算法',0],['木吉他指彈',1]];
